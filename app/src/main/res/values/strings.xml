@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Maith Assistant</string>
+    <string name="accessibility_description">Allows Maith to take screenshots and open apps when requested.</string>
+</resources>
