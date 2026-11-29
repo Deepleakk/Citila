@@ -5,164 +5,202 @@
     android:background="@color/maith_bg"
     android:fitsSystemWindows="true">
 
-    <!-- Main Chat Screen -->
+    <!-- Main Chat -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Header -->
+        <!-- Header: ☰ + Model Selector -->
         <LinearLayout
+            android:id="@+id/chatHeader"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="14dp">
 
-            <Button
+            <TextView
                 android:id="@+id/btnMenu"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:background="@android:color/transparent"
+                android:gravity="center"
                 android:text="☰"
                 android:textColor="@color/maith_text"
                 android:textSize="20sp" />
 
-            <TextView
-                android:id="@+id/tvModelSelector"
+            <!-- Model wrap: name + chevron, dropdown below -->
+            <FrameLayout
+                android:id="@+id/modelWrap"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:paddingVertical="6dp"
-                android:text="meta/llama-3.1-70b-instruct ▾"
-                android:textColor="@color/maith_text"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/maith_card_border" />
-
-        <!-- Messages -->
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
-
-            <ScrollView
-                android:id="@+id/chatScroll"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:padding="16dp">
+                android:layout_marginStart="8dp">
 
                 <LinearLayout
-                    android:id="@+id/chatContainer"
-                    android:layout_width="match_parent"
+                    android:id="@+id/modelBtn"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="6dp">
 
                     <TextView
-                        android:id="@+id/tvDayLabel"
+                        android:id="@+id/tvModelName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center_horizontal"
-                        android:layout_marginBottom="12dp"
-                        android:alpha="0.7"
-                        android:text="Today"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="meta/llama-3.1-70b-instruct"
                         android:textColor="@color/maith_text"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </ScrollView>
-        </FrameLayout>
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
 
-        <!-- Quick Chips -->
+                    <TextView
+                        android:id="@+id/modelChev"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="▾"
+                        android:textColor="@color/maith_text"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- Model dropdown menu -->
+                <LinearLayout
+                    android:id="@+id/modelMenu"
+                    android:layout_width="280dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="40dp"
+                    android:background="@drawable/bg_card"
+                    android:elevation="8dp"
+                    android:orientation="vertical"
+                    android:padding="6dp"
+                    android:visibility="gone">
+
+                    <TextView android:id="@+id/modelOpt1"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:background="@drawable/bg_action_opt_selected"
+                        android:padding="12dp"
+                        android:text="meta/llama-3.1-70b-instruct"
+                        android:textColor="@color/maith_btn_text" android:textSize="14sp"/>
+
+                    <TextView android:id="@+id/modelOpt2"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@android:color/transparent"
+                        android:padding="12dp"
+                        android:text="meta/llama-3.1-8b-instruct"
+                        android:textColor="@color/maith_text" android:textSize="14sp"/>
+
+                    <TextView android:id="@+id/modelOpt3"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@android:color/transparent"
+                        android:padding="12dp"
+                        android:text="mistralai/mixtral-8x22b-instruct-v0.1"
+                        android:textColor="@color/maith_text" android:textSize="14sp"/>
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/maith_card_border"/>
+
+        <!-- Messages -->
+        <ScrollView
+            android:id="@+id/chatScroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:id="@+id/chatContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Day label -->
+                <TextView
+                    android:id="@+id/tvDayLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="8dp"
+                    android:layout_marginTop="4dp"
+                    android:alpha="0.7"
+                    android:text="Today"
+                    android:textColor="@color/maith_text"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Quick chips (horizontal scroll, hidden once chat has messages) -->
         <HorizontalScrollView
+            android:id="@+id/chipsScroll"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingHorizontal="16dp"
             android:paddingBottom="10dp"
             android:scrollbars="none">
-
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/chipScreenshot"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_card"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="8dp"
+                <TextView android:id="@+id/chipScreenshot"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp" android:background="@drawable/bg_chip"
+                    android:paddingHorizontal="14dp" android:paddingVertical="8dp"
                     android:text="Take a screenshot"
-                    android:textColor="@color/maith_text"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/chipSchedule"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_card"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="8dp"
+                    android:textColor="@color/maith_text" android:textSize="13sp"/>
+                <TextView android:id="@+id/chipSchedule"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp" android:background="@drawable/bg_chip"
+                    android:paddingHorizontal="14dp" android:paddingVertical="8dp"
                     android:text="What's on my schedule?"
-                    android:textColor="@color/maith_text"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/chipSummarize"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_card"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="8dp"
-                    android:text="Check notifications"
-                    android:textColor="@color/maith_text"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/maith_text" android:textSize="13sp"/>
+                <TextView android:id="@+id/chipSummarize"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip"
+                    android:paddingHorizontal="14dp" android:paddingVertical="8dp"
+                    android:text="Summarize this page"
+                    android:textColor="@color/maith_text" android:textSize="13sp"/>
             </LinearLayout>
         </HorizontalScrollView>
 
-        <!-- Composer -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/maith_card_border" />
+        <!-- Composer (border-top 1dp, padding 10dp 14dp 12dp) -->
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/maith_card_border"/>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingHorizontal="14dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="14dp">
+            android:paddingTop="10dp"
+            android:paddingBottom="12dp">
 
+            <!-- composer-box: border 2dp card_border, radius 18dp, bg card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_composer"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="6dp">
 
-                <Button
+                <!-- Attach + button -->
+                <TextView
                     android:id="@+id/btnAttach"
                     android:layout_width="38dp"
                     android:layout_height="38dp"
-                    android:background="@android:color/transparent"
+                    android:gravity="center"
                     android:text="+"
                     android:textColor="@color/maith_text"
-                    android:textSize="22sp" />
+                    android:textSize="24sp" />
 
+                <!-- Input -->
                 <EditText
                     android:id="@+id/etMessage"
                     android:layout_width="0dp"
@@ -172,16 +210,18 @@
                     android:hint="Message Maith"
                     android:maxLines="4"
                     android:paddingHorizontal="8dp"
-                    android:paddingVertical="8dp"
+                    android:paddingVertical="9dp"
                     android:textColor="@color/maith_text"
                     android:textColorHint="@color/maith_card_border"
                     android:textSize="15sp" />
 
-                <Button
+                <!-- Send button: bg btn_bg, radius 12dp, 38x38 -->
+                <TextView
                     android:id="@+id/btnSend"
                     android:layout_width="38dp"
                     android:layout_height="38dp"
-                    android:background="@drawable/bg_btn_primary"
+                    android:background="@drawable/bg_send_btn"
+                    android:gravity="center"
                     android:text="↑"
                     android:textColor="@color/maith_btn_text"
                     android:textSize="18sp"
@@ -190,15 +230,17 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Full-screen Side Panel (slides from left) -->
+    <!-- Side panel: absolute, inset 0, slides from left -->
     <LinearLayout
         android:id="@+id/sidePanel"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/maith_bg"
+        android:elevation="16dp"
         android:orientation="vertical"
-        android:visibility="gone">
+        android:translationX="-2000dp">
 
+        <!-- Panel header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="56dp"
@@ -206,11 +248,11 @@
             android:orientation="horizontal"
             android:paddingHorizontal="14dp">
 
-            <Button
+            <TextView
                 android:id="@+id/btnClosePanel"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:background="@android:color/transparent"
+                android:gravity="center"
                 android:text="✕"
                 android:textColor="@color/maith_text"
                 android:textSize="18sp" />
@@ -218,18 +260,17 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="10dp"
                 android:text="Menu"
                 android:textColor="@color/maith_text"
                 android:textSize="17sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/maith_card_border" />
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/maith_card_border"/>
 
+        <!-- Panel body -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -240,46 +281,74 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
+                android:layout_marginBottom="8dp"
                 android:alpha="0.7"
+                android:letterSpacing="0.06"
                 android:text="RECENT"
                 android:textColor="@color/maith_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <TextView
+            <!-- New chat row (+ icon, border-bottom line) -->
+            <LinearLayout
                 android:id="@+id/btnNewChat"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingVertical="12dp"
-                android:text="+  New chat"
-                android:textColor="@color/maith_text"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="12dp">
+
+                <TextView
+                    android:layout_width="22dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="+"
+                    android:textColor="@color/maith_text"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="New chat"
+                    android:textColor="@color/maith_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="@color/maith_card_border"/>
         </LinearLayout>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/maith_card_border" />
+        <!-- Panel footer: Settings button -->
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/maith_card_border"/>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="end"
-            android:padding="14dp">
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp">
 
-            <Button
+            <LinearLayout
                 android:id="@+id/btnPanelSettings"
                 android:layout_width="wrap_content"
-                android:layout_height="42dp"
+                android:layout_height="wrap_content"
                 android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
                 android:paddingHorizontal="16dp"
-                android:text="⚙ Settings"
-                android:textAllCaps="false"
-                android:textColor="@color/maith_text"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:paddingVertical="10dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚙  Settings"
+                    android:textColor="@color/maith_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 
