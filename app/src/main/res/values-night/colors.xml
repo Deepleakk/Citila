@@ -1,0 +1,9 @@
+<resources>
+    <color name="maith_bg">#2B2838</color>
+    <color name="maith_text">#D9CDF2</color>
+    <color name="maith_card">#3A3650</color>
+    <color name="maith_card_border">#5A5378</color>
+    <color name="maith_btn_bg">#D9CDF2</color>
+    <color name="maith_btn_text">#2B2838</color>
+    <color name="maith_accent">#D9CDF2</color>
+</resources>

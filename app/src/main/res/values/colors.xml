@@ -1,0 +1,9 @@
+<resources>
+    <color name="maith_bg">#FFACA8</color>
+    <color name="maith_text">#800020</color>
+    <color name="maith_card">#FFD0CC</color>
+    <color name="maith_card_border">#E89A95</color>
+    <color name="maith_btn_bg">#800020</color>
+    <color name="maith_btn_text">#FFACA8</color>
+    <color name="maith_accent">#800020</color>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.MaithAssistant" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/maith_bg</item>
+        <item name="android:statusBarColor">@color/maith_bg</item>
+        <item name="android:navigationBarColor">@color/maith_bg</item>
+    </style>
+</resources>
