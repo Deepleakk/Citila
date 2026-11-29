@@ -16,8 +16,8 @@
     <string name="theme_light">Terang</string>
 
     <!-- Setup step 3: Izin -->
-    <string name="step3_title">Izinkan Akses</string>
-    <string name="step3_sub">Maith membutuhkan izin ini agar berfungsi</string>
+    <string name="step3_title">Tentang Kamu</string>
+    <string name="step3_sub">Maith akan memanggilmu secara personal</string>
     <string name="perm_notif_name">Notifikasi</string>
     <string name="perm_notif_desc">Tampilkan balasan dan pengingat dari Maith</string>
     <string name="perm_mic_name">Mikrofon</string>
@@ -32,8 +32,8 @@
     <string name="btn_allowed">Diizinkan</string>
 
     <!-- Setup step 4: Kata Panggilan -->
-    <string name="step4_title">Atur Kata Panggilan</string>
-    <string name="step4_sub">Ucapkan ini kapan saja untuk memicu aksi</string>
+    <string name="step4_title">Izinkan Akses</string>
+    <string name="step4_sub">Maith membutuhkan izin ini agar berfungsi</string>
     <string name="call_word_1">Maith, screenshot</string>
     <string name="call_word_2">Halo Maith</string>
     <string name="action_screenshot">Ambil screenshot</string>
@@ -65,4 +65,16 @@
     <string name="attach_file">File</string>
     <string name="attach_camera">Kamera</string>
     <string name="attach_photo">Foto</string>
+
+    <!-- Setup step 3: Biodata User -->
+    <string name="user_name_label">Namamu</string>
+    <string name="user_name_hint">mis. Faiz</string>
+    <string name="user_birthday_label">Tanggal Lahirmu</string>
+    <string name="user_birthday_hint">HH-BB-TTTT</string>
+
+    <!-- Setup step 4: Izin -->
+
+    <!-- Setup step 5: Kata Panggilan -->
+    <string name="step5_title">Atur Kata Panggilan</string>
+    <string name="step5_sub">Ucapkan ini kapan saja untuk memicu aksi</string>
 </resources>

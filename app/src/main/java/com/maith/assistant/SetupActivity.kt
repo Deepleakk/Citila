@@ -27,8 +27,21 @@ import androidx.core.content.ContextCompat
 
 class SetupActivity : AppCompatActivity() {
 
+    // Apply saved language at the base-context level so ALL resources
+    // (XML @string + getString) resolve in the chosen language, no recreate needed.
+    override fun attachBaseContext(newBase: Context) {
+        val lang = newBase.getSharedPreferences("maith_prefs", Context.MODE_PRIVATE)
+            .getString("lang", "en") ?: "en"
+        val locale = if (lang == "id") java.util.Locale("id", "ID") else java.util.Locale.ENGLISH
+        java.util.Locale.setDefault(locale)
+        val config = newBase.resources.configuration
+        config.setLocale(locale)
+        config.setLayoutDirection(locale)
+        super.attachBaseContext(newBase.createConfigurationContext(config))
+    }
+
     private var currentStep = 0
-    private val totalSteps = 4
+    private val totalSteps = 5
     private lateinit var prefs: SharedPreferences
     private var selectedLang = "en"
 
@@ -41,10 +54,11 @@ class SetupActivity : AppCompatActivity() {
     private lateinit var navBar: LinearLayout
 
     private fun applyLocale(lang: String) {
+        // Language is applied via attachBaseContext (createConfigurationContext).
+        // When user changes language mid-setup, recreate to reload resources.
         val locale = if (lang == "id") java.util.Locale("id", "ID") else java.util.Locale.ENGLISH
-        androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
-            androidx.core.os.LocaleListCompat.forLanguageTags(locale.toLanguageTag())
-        )
+        java.util.Locale.setDefault(locale)
+        recreate()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -77,12 +91,13 @@ class SetupActivity : AppCompatActivity() {
 
         pages = listOf(
             findViewById(R.id.page0), findViewById(R.id.page1),
-            findViewById(R.id.page2), findViewById(R.id.page3), findViewById(R.id.page4)
+            findViewById(R.id.page2), findViewById(R.id.page3), findViewById(R.id.page4),
+            findViewById(R.id.page5), findViewById(R.id.page6)
         )
         progressBar = findViewById(R.id.progressBar)
         segs = listOf(
             findViewById(R.id.seg1), findViewById(R.id.seg2),
-            findViewById(R.id.seg3), findViewById(R.id.seg4)
+            findViewById(R.id.seg3), findViewById(R.id.seg4), findViewById(R.id.seg5)
         )
         btnBack = findViewById(R.id.btnBack)
         btnNext = findViewById(R.id.btnNext)
@@ -108,6 +123,8 @@ class SetupActivity : AppCompatActivity() {
                 positionPages(animate = true)
                 renderStep(animate = true)
             } else {
+                val userName = findViewById<EditText>(R.id.etUserName).text.toString().trim()
+                val userBirthday = findViewById<EditText>(R.id.etUserBirthday).text.toString().trim()
                 val cw1 = findViewById<EditText>(R.id.etCallWord1).text.toString().trim()
                 val cw2 = findViewById<EditText>(R.id.etCallWord2).text.toString().trim()
                 // Create Maith workspace folder
@@ -116,6 +133,8 @@ class SetupActivity : AppCompatActivity() {
                 if (!workspace.exists()) workspace.mkdirs()
 
                 prefs.edit()
+                    .putString("user_name", userName)
+                    .putString("user_birthday", userBirthday)
                     .putString("call_word_screenshot", cw1)
                     .putString("call_word_assistant", cw2)
                     .putString("lang", selectedLang)
@@ -133,6 +152,10 @@ class SetupActivity : AppCompatActivity() {
                 renderStep(animate = true)
             }
         }
+
+        // Pre-fill user biodata if exists
+        findViewById<EditText>(R.id.etUserName).setText(prefs.getString("user_name", ""))
+        findViewById<EditText>(R.id.etUserBirthday).setText(prefs.getString("user_birthday", ""))
 
         setupLanguageOptions()
         setupThemeOptions()
@@ -307,88 +330,10 @@ class SetupActivity : AppCompatActivity() {
             "light" -> AppCompatDelegate.MODE_NIGHT_NO
             else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
         }
-        // commit() synchronous so recreate (if any) reads correct value
+        // commit() synchronous so the recreate reads the correct value
         prefs.edit().putString("theme", key).commit()
         AppCompatDelegate.setDefaultNightMode(mode)
-        // With configChanges="uiMode", activity is NOT recreated,
-        // so manually refresh all colors to match new theme
-        findViewById<View>(R.id.setupRoot)?.post { refreshAllColors() }
-    }
-
-    private fun refreshAllColors() {
-        val bgColor = ContextCompat.getColor(this, R.color.maith_bg)
-        val textColor = ContextCompat.getColor(this, R.color.maith_text)
-        val btnBg = ContextCompat.getColor(this, R.color.maith_btn_bg)
-        val btnText = ContextCompat.getColor(this, R.color.maith_btn_text)
-
-        findViewById<View>(R.id.setupRoot).setBackgroundColor(bgColor)
-
-        fun walk(v: View) {
-            if (v is TextView) v.setTextColor(textColor)
-            if (v is Button) {
-                v.setTextColor(btnText)
-            }
-            if (v is android.view.ViewGroup) {
-                for (i in 0 until v.childCount) walk(v.getChildAt(i))
-            }
-        }
-        // Walk pages + nav + progress
-        findViewById<View>(R.id.pagesContainer).let { walk(it) }
-        walk(navBar)
-        walk(progressBar)
-
-        // Re-apply card backgrounds based on active state
-        listOf(
-            findViewById<LinearLayout>(R.id.optLangEn),
-            findViewById<LinearLayout>(R.id.optLangId),
-            findViewById<LinearLayout>(R.id.optThemeSystem),
-            findViewById<LinearLayout>(R.id.optThemeDark),
-            findViewById<LinearLayout>(R.id.optThemeLight)
-        ).forEach { opt ->
-            val bg = opt.background
-            // re-apply drawable resource so it resolves with new theme
-        }
-
-        // Force redraw of all drawables by re-setting them
-        reapplyDrawableResources()
-
-        // Update permission button states (colors)
-        if (::permCards.isInitialized) {
-            for (card in permCards) {
-                val cv = try { findViewById<LinearLayout>(card.cardId) } catch (_: Exception) { null } ?: continue
-                val btn = cv.findViewById<Button>(R.id.btnAllow)
-                updatePermBtn(btn, card.isGranted())
-            }
-        }
-    }
-
-    private fun reapplyDrawableResources() {
-        // Re-set backgrounds on known option cards so they pick up night colors
-        val sys = findViewById<LinearLayout>(R.id.optThemeSystem)
-        val dark = findViewById<LinearLayout>(R.id.optThemeDark)
-        val light = findViewById<LinearLayout>(R.id.optThemeLight)
-        val key = prefs.getString("theme", "system")
-        val activeRes = R.drawable.bg_card_active
-        val normalRes = R.drawable.bg_card
-        sys.setBackgroundResource(if (key == "system") activeRes else normalRes)
-        dark.setBackgroundResource(if (key == "dark") activeRes else normalRes)
-        light.setBackgroundResource(if (key == "light") activeRes else normalRes)
-
-        val en = findViewById<LinearLayout>(R.id.optLangEn)
-        val id = findViewById<LinearLayout>(R.id.optLangId)
-        val lang = prefs.getString("lang", "en")
-        en.setBackgroundResource(if (lang == "en") activeRes else normalRes)
-        id.setBackgroundResource(if (lang == "id") activeRes else normalRes)
-
-        // Progress segments
-        segs.forEachIndexed { i, v ->
-            v.setBackgroundResource(
-                if (i < currentStep) R.drawable.bg_progress_seg_done else R.drawable.bg_progress_seg
-            )
-        }
-        // Nav buttons
-        btnNext.setBackgroundResource(R.drawable.bg_btn_primary)
-        btnBack.setBackgroundResource(R.drawable.bg_btn_back)
+        // uiMode is NOT in configChanges → activity recreates → values-night auto-applies
     }
 
     // ── Permission cards ─────────────────────────────────────────────

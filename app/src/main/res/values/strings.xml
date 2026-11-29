@@ -16,8 +16,8 @@
     <string name="theme_light">Light</string>
 
     <!-- Setup step 3: Permissions -->
-    <string name="step3_title">Allow Permissions</string>
-    <string name="step3_sub">Maith needs these to work properly</string>
+    <string name="step3_title">About You</string>
+    <string name="step3_sub">Maith will use this to greet you personally</string>
     <string name="perm_notif_name">Notifications</string>
     <string name="perm_notif_desc">Show replies and reminders from Maith</string>
     <string name="perm_mic_name">Microphone</string>
@@ -32,8 +32,8 @@
     <string name="btn_allowed">Allowed</string>
 
     <!-- Setup step 4: Call Words -->
-    <string name="step4_title">Set Your Call Words</string>
-    <string name="step4_sub">Say these anytime to trigger an action</string>
+    <string name="step4_title">Allow Permissions</string>
+    <string name="step4_sub">Maith needs these to work properly</string>
     <string name="call_word_1">Maith, screenshot</string>
     <string name="call_word_2">Hello Maith</string>
     <string name="action_screenshot">Take a screenshot</string>
@@ -65,4 +65,16 @@
     <string name="attach_file">File</string>
     <string name="attach_camera">Camera</string>
     <string name="attach_photo">Photo</string>
+
+    <!-- Setup step 3: User Biodata -->
+    <string name="user_name_label">Your Name</string>
+    <string name="user_name_hint">e.g. Faiz</string>
+    <string name="user_birthday_label">Your Birthday</string>
+    <string name="user_birthday_hint">DD-MM-YYYY</string>
+
+    <!-- Setup step 4: Permissions -->
+
+    <!-- Setup step 5: Call Words -->
+    <string name="step5_title">Set Your Call Words</string>
+    <string name="step5_sub">Say these anytime to trigger an action</string>
 </resources>

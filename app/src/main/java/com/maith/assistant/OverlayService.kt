@@ -179,7 +179,8 @@ class OverlayService : Service(), TextToSpeech.OnInitListener {
 
         serviceScope.launch {
             val reply = withContext(Dispatchers.IO) {
-                NvidiaNimClient.ask(apiKey, prompt, notifs)
+                NvidiaNimClient.ask(apiKey, prompt, notifs,
+                    systemPrompt = NvidiaNimClient.loadSystemPrompt(this@OverlayService))
             }
             bubbleView.text = "Mai"
             executeCommands(reply.commands)

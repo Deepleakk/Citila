@@ -40,6 +40,17 @@ import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
+    override fun attachBaseContext(newBase: Context) {
+        val lang = newBase.getSharedPreferences("maith_prefs", Context.MODE_PRIVATE)
+            .getString("lang", "en") ?: "en"
+        val locale = if (lang == "id") java.util.Locale("id", "ID") else java.util.Locale.ENGLISH
+        java.util.Locale.setDefault(locale)
+        val config = newBase.resources.configuration
+        config.setLocale(locale)
+        config.setLayoutDirection(locale)
+        super.attachBaseContext(newBase.createConfigurationContext(config))
+    }
+
     private lateinit var chatContainer: LinearLayout
     private lateinit var chatScroll: ScrollView
     private lateinit var etMessage: EditText
@@ -55,12 +66,6 @@ class MainActivity : AppCompatActivity() {
     private var modelMenuOpen = false
     private var selectedModel = "meta/llama-3.1-70b-instruct"
 
-    private val models = listOf(
-        "meta/llama-3.1-70b-instruct" to "General chat",
-        "meta/llama-3.1-8b-instruct" to "Fast, lightweight",
-        "mistralai/mixtral-8x22b-instruct-v0.1" to "Long context"
-    )
-
     // Working indicator
     private var workingWrap: LinearLayout? = null
     private var workingTextView: TextView? = null
@@ -74,15 +79,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // Apply saved language locale
-        val prefs0 = getSharedPreferences("maith_prefs", Context.MODE_PRIVATE)
-        val lang = prefs0.getString("lang", "en") ?: "en"
-        val locale = if (lang == "id") java.util.Locale("id", "ID") else java.util.Locale.ENGLISH
-        androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
-            androidx.core.os.LocaleListCompat.forLanguageTags(locale.toLanguageTag())
-        )
-
+        // Language already applied in attachBaseContext
         setContentView(R.layout.activity_main)
 
         chatContainer = findViewById(R.id.chatContainer)
@@ -131,31 +128,67 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // ── Model dropdown ───────────────────────────────────────────────
+    // ── Model dropdown (dynamic, fetched from API) ──────────────────
+    private var availableModels = mutableListOf<String>()
+
     private fun setupModelOptions() {
-        val opts = listOf(
-            findViewById<TextView>(R.id.modelOpt1),
-            findViewById<TextView>(R.id.modelOpt2),
-            findViewById<TextView>(R.id.modelOpt3)
-        )
-        opts.forEachIndexed { i, tv ->
-            tv.setOnClickListener {
-                selectedModel = models[i].first
-                tvModelName.text = models[i].first
-                opts.forEachIndexed { j, o ->
-                    if (j == i) {
-                        o.setBackgroundResource(R.drawable.bg_action_opt_selected)
-                        o.setTextColor(ContextCompat.getColor(this, R.color.maith_btn_text))
-                    } else {
-                        o.background = null
-                        o.setTextColor(ContextCompat.getColor(this, R.color.maith_text))
-                    }
-                }
-                modelMenuOpen = false
-                modelMenu.visibility = View.GONE
-                modelChev.text = "▾"
-            }
+        // Default options exist in XML (modelOpt1..3) as fallback;
+        // we rebuild the menu dynamically when models are fetched.
+        loadModelsFromApi()
+    }
+
+    private fun loadModelsFromApi() {
+        val prefs = getSharedPreferences("maith_prefs", Context.MODE_PRIVATE)
+        val apiKey = prefs.getString("nvidia_api_key", "").orEmpty()
+
+        // Show fallback immediately
+        rebuildModelMenu(listOf(
+            "meta/llama-3.1-70b-instruct",
+            "meta/llama-3.1-8b-instruct",
+            "mistralai/mixtral-8x22b-instruct-v0.1"
+        ))
+
+        uiScope.launch {
+            val fetched = withContext(Dispatchers.IO) { NvidiaNimClient.fetchModels(apiKey) }
+            if (fetched.isNotEmpty()) rebuildModelMenu(fetched)
         }
+    }
+
+    private fun rebuildModelMenu(modelList: List<String>) {
+        availableModels.clear()
+        availableModels.addAll(modelList)
+        if (selectedModel !in modelList) selectedModel = modelList.first()
+
+        modelMenu.removeAllViews()
+        val density = resources.displayMetrics.density
+        modelList.forEachIndexed { i, model ->
+            val tv = TextView(this).apply {
+                text = model
+                textSize = 13f   // smaller so long names fit
+                setTextColor(ContextCompat.getColor(this@MainActivity,
+                    if (model == selectedModel) R.color.maith_btn_text else R.color.maith_text))
+                setBackgroundResource(
+                    if (model == selectedModel) R.drawable.bg_action_opt_selected
+                    else android.R.color.transparent
+                )
+                setPadding((12 * density).toInt(), (10 * density).toInt(),
+                    (12 * density).toInt(), (10 * density).toInt())
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { if (i > 0) topMargin = (4 * density).toInt() }
+                setOnClickListener {
+                    selectedModel = model
+                    tvModelName.text = model
+                    rebuildModelMenu(modelList) // refresh selection highlight
+                    modelMenuOpen = false
+                    modelMenu.visibility = View.GONE
+                    modelChev.text = "▾"
+                }
+            }
+            modelMenu.addView(tv)
+        }
+        tvModelName.text = selectedModel
     }
 
     // ── Side panel ──────────────────────────────────────────────────
@@ -248,7 +281,8 @@ class MainActivity : AppCompatActivity() {
 
         uiScope.launch {
             val reply = withContext(Dispatchers.IO) {
-                NvidiaNimClient.ask(apiKey, userText, notifs, selectedModel)
+                NvidiaNimClient.ask(apiKey, userText, notifs, selectedModel,
+                    NvidiaNimClient.loadSystemPrompt(this@MainActivity))
             }
             stopWorking()
             addBubble(reply.spokenText.ifBlank { "..." }, isUser = false)
