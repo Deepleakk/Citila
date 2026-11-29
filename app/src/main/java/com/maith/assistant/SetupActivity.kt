@@ -67,6 +67,8 @@ class SetupActivity : AppCompatActivity() {
 
         btnNext.setOnClickListener {
             if (currentStep < totalSteps) {
+                viewFlipper.setInAnimation(this, R.anim.slide_in_right)
+                viewFlipper.setOutAnimation(this, R.anim.slide_out_left)
                 currentStep++
                 renderStep()
             } else {
@@ -84,6 +86,8 @@ class SetupActivity : AppCompatActivity() {
 
         btnBack.setOnClickListener {
             if (currentStep > 1) {
+                viewFlipper.setInAnimation(this, R.anim.slide_in_left)
+                viewFlipper.setOutAnimation(this, R.anim.slide_out_right)
                 currentStep--
                 renderStep()
             }
@@ -116,16 +120,37 @@ class SetupActivity : AppCompatActivity() {
 
     private fun playSplashAnimation() {
         val tvWelcome = findViewById<TextView>(R.id.tvWelcome)
-        tvWelcome.alpha = 0f
-        tvWelcome.scaleX = 0.9f
-        tvWelcome.scaleY = 0.9f
-        tvWelcome.animate()
-            .alpha(1f)
-            .scaleX(1f)
-            .scaleY(1f)
-            .setDuration(900)
-            .setInterpolator(DecelerateInterpolator())
-            .start()
+        val navBar = findViewById<LinearLayout>(R.id.navBar)
+
+        if (currentStep == 0) {
+            tvWelcome.alpha = 0f
+            tvWelcome.scaleX = 0.9f
+            tvWelcome.scaleY = 0.9f
+            tvWelcome.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(900)
+                .setInterpolator(DecelerateInterpolator())
+                .withEndAction {
+                    tvWelcome.animate()
+                        .translationY(-140f)
+                        .scaleX(1.12f)
+                        .scaleY(1.12f)
+                        .setDuration(800)
+                        .setInterpolator(DecelerateInterpolator())
+                        .start()
+                }
+                .start()
+
+            navBar.translationY = 400f
+            navBar.animate()
+                .translationY(0f)
+                .setStartDelay(900)
+                .setDuration(700)
+                .setInterpolator(DecelerateInterpolator())
+                .start()
+        }
     }
 
     private fun renderStep() {
