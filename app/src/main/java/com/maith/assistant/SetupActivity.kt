@@ -68,9 +68,9 @@ class SetupActivity : AppCompatActivity() {
             finish(); return
         }
 
-        // Apply saved theme without recreating
-        applyThemeMode(prefs.getString("theme", "system") ?: "system")
+        // Apply saved theme — setContentView dulu supaya findViewById aman
         setContentView(R.layout.activity_setup)
+        applyThemeMode(prefs.getString("theme", "system") ?: "system")
 
         currentStep = savedInstanceState?.getInt("step") ?: 0
         // selectedLang already set above from savedInstanceState or prefs
@@ -312,7 +312,7 @@ class SetupActivity : AppCompatActivity() {
         AppCompatDelegate.setDefaultNightMode(mode)
         // With configChanges="uiMode", activity is NOT recreated,
         // so manually refresh all colors to match new theme
-        findViewById<View>(R.id.setupRoot).post { refreshAllColors() }
+        findViewById<View>(R.id.setupRoot)?.post { refreshAllColors() }
     }
 
     private fun refreshAllColors() {

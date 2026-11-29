@@ -38,3 +38,13 @@ Bugs still open:
 - Tambah CMD:TERMINAL untuk proot access di NvidiaNimClient + MaithAccessibilityService
 
 ---
+
+Log 4 - Fix UI bugs A-H (button tint, i18n, dropdown, chips, overlay)
+
+date: 2026-11-29 11:05
+status: done
+files: app/src/main/res/values/themes.xml (colorPrimary override + buttonStyle no-tint), app/src/main/res/values/strings.xml + values-id/strings.xml (full i18n), app/src/main/res/layout/activity_setup.xml + activity_main.xml + item_perm_card.xml (@string refs, backgroundTint=null, clipChildren=false, clipToPadding=false, modelMenu 320dp+marginTop52dp), app/src/main/java/com/maith/assistant/SetupActivity.kt (applyLocale via AppCompatDelegate, getString everywhere, configChanges uiMode+locale), MainActivity.kt (locale + getString), OverlayService.kt (clamp x/y dalam layar), AndroidManifest.xml (configChanges, tools ns)
+build: run #11 SUCCESS (28f33ca), APK artifact tersedia
+next: verifikasi visual di HP oleh user; bug tersisa ada di handoff.md
+
+---
