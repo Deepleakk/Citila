@@ -1,24 +1,31 @@
 package com.maith.assistant
 
+import android.Manifest
+import android.app.Activity
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.os.Handler
 import android.os.Looper
+import android.provider.MediaStore
 import android.provider.Settings
 import android.view.Gravity
 import android.view.View
 import android.view.animation.DecelerateInterpolator
 import android.widget.Button
 import android.widget.EditText
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import android.widget.HorizontalScrollView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,6 +33,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -44,7 +52,6 @@ class MainActivity : AppCompatActivity() {
     private val uiScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val handler = Handler(Looper.getMainLooper())
     private var overlayRunning = false
-    private var panelOpen = false
     private var modelMenuOpen = false
     private var selectedModel = "meta/llama-3.1-70b-instruct"
 
@@ -54,11 +61,16 @@ class MainActivity : AppCompatActivity() {
         "mistralai/mixtral-8x22b-instruct-v0.1" to "Long context"
     )
 
-    // Working indicator state
-    private var workingView: LinearLayout? = null
+    // Working indicator
+    private var workingWrap: LinearLayout? = null
     private var workingTextView: TextView? = null
     private var workingStartMs = 0L
     private var workingRunnable: Runnable? = null
+
+    // Request codes
+    private val REQ_PICK_FILE = 300
+    private val REQ_CAMERA = 301
+    private val REQ_PICK_IMAGE = 302
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -73,55 +85,44 @@ class MainActivity : AppCompatActivity() {
         modelMenu     = findViewById(R.id.modelMenu)
         chipsScroll   = findViewById(R.id.chipsScroll)
 
-        // Initial greeting bubble (like HTML demo)
+        // Initial greeting
         addBubble("Hi! I'm Maith. What can I do for you?", isUser = false)
 
         // Send
         findViewById<TextView>(R.id.btnSend).setOnClickListener { sendFromInput() }
 
-        // Chips — fill input, don't send immediately (matches HTML behaviour)
+        // Chips — fill input (matches HTML)
         findViewById<TextView>(R.id.chipScreenshot).setOnClickListener {
-            etMessage.setText("Take a screenshot")
-            etMessage.setSelection(etMessage.text.length)
+            etMessage.setText("Take a screenshot"); etMessage.setSelection(etMessage.text.length)
         }
         findViewById<TextView>(R.id.chipSchedule).setOnClickListener {
-            etMessage.setText("What's on my schedule?")
-            etMessage.setSelection(etMessage.text.length)
+            etMessage.setText("What's on my schedule?"); etMessage.setSelection(etMessage.text.length)
         }
         findViewById<TextView>(R.id.chipSummarize).setOnClickListener {
-            etMessage.setText("Summarize this page")
-            etMessage.setSelection(etMessage.text.length)
+            etMessage.setText("Summarize this page"); etMessage.setSelection(etMessage.text.length)
         }
 
-        // Model selector dropdown
-        val modelBtn = findViewById<LinearLayout>(R.id.modelBtn)
-        modelBtn.setOnClickListener {
+        // Attach button — bottom sheet
+        findViewById<TextView>(R.id.btnAttach).setOnClickListener { showAttachSheet() }
+
+        // Model selector
+        findViewById<LinearLayout>(R.id.modelBtn).setOnClickListener {
             modelMenuOpen = !modelMenuOpen
             modelMenu.visibility = if (modelMenuOpen) View.VISIBLE else View.GONE
             modelChev.text = if (modelMenuOpen) "▴" else "▾"
         }
         setupModelOptions()
 
-        // ☰ Menu button
+        // Side panel
         findViewById<TextView>(R.id.btnMenu).setOnClickListener { openPanel() }
-
-        // Close panel
         findViewById<TextView>(R.id.btnClosePanel).setOnClickListener { closePanel() }
-
-        // New chat
-        findViewById<LinearLayout>(R.id.btnNewChat).setOnClickListener {
-            clearChat()
-            closePanel()
-        }
-
-        // Settings from panel
+        findViewById<LinearLayout>(R.id.btnNewChat).setOnClickListener { clearChat(); closePanel() }
         findViewById<LinearLayout>(R.id.btnPanelSettings).setOnClickListener {
-            closePanel()
-            showSettingsDialog()
+            closePanel(); showSettingsDialog()
         }
     }
 
-    // ── Model dropdown ──────────────────────────────────────────────
+    // ── Model dropdown ───────────────────────────────────────────────
     private fun setupModelOptions() {
         val opts = listOf(
             findViewById<TextView>(R.id.modelOpt1),
@@ -132,13 +133,12 @@ class MainActivity : AppCompatActivity() {
             tv.setOnClickListener {
                 selectedModel = models[i].first
                 tvModelName.text = models[i].first
-                // Update selection style
                 opts.forEachIndexed { j, o ->
                     if (j == i) {
                         o.setBackgroundResource(R.drawable.bg_action_opt_selected)
                         o.setTextColor(ContextCompat.getColor(this, R.color.maith_btn_text))
                     } else {
-                        o.setBackgroundResource(android.R.color.transparent)
+                        o.background = null
                         o.setTextColor(ContextCompat.getColor(this, R.color.maith_text))
                     }
                 }
@@ -149,35 +149,85 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // ── Side panel: slide translateX(-100%) ↔ 0 ────────────────────
+    // ── Side panel ──────────────────────────────────────────────────
     private fun openPanel() {
-        panelOpen = true
+        sidePanel.translationX = -resources.displayMetrics.widthPixels.toFloat()
         sidePanel.visibility = View.VISIBLE
-        sidePanel.animate()
-            .translationX(0f)
-            .setDuration(300)
-            .setInterpolator(DecelerateInterpolator())
-            .start()
+        sidePanel.animate().translationX(0f)
+            .setDuration(300).setInterpolator(DecelerateInterpolator()).start()
     }
 
     private fun closePanel() {
-        panelOpen = false
-        val offscreen = -resources.displayMetrics.widthPixels.toFloat()
         sidePanel.animate()
-            .translationX(offscreen)
-            .setDuration(250)
-            .setInterpolator(DecelerateInterpolator())
+            .translationX(-resources.displayMetrics.widthPixels.toFloat())
+            .setDuration(250).setInterpolator(DecelerateInterpolator())
+            .withEndAction { sidePanel.visibility = View.GONE }
             .start()
     }
 
-    // ── Send ────────────────────────────────────────────────────────
+    // ── Attachment bottom sheet ──────────────────────────────────────
+    private fun showAttachSheet() {
+        val prefs = getSharedPreferences("maith_prefs", Context.MODE_PRIVATE)
+        val lang = prefs.getString("lang", "en")
+
+        val items = if (lang == "id")
+            arrayOf("📁  File", "📷  Kamera", "🖼️  Foto")
+        else
+            arrayOf("📁  File", "📷  Camera", "🖼️  Photo")
+
+        AlertDialog.Builder(this)
+            .setItems(items) { _, which ->
+                when (which) {
+                    0 -> { // File picker
+                        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+                            type = "*/*"; addCategory(Intent.CATEGORY_OPENABLE)
+                        }
+                        startActivityForResult(Intent.createChooser(intent, "Pick file"), REQ_PICK_FILE)
+                    }
+                    1 -> { // Camera
+                        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                            != PackageManager.PERMISSION_GRANTED) {
+                            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), 210)
+                        } else {
+                            startActivityForResult(Intent(MediaStore.ACTION_IMAGE_CAPTURE), REQ_CAMERA)
+                        }
+                    }
+                    2 -> { // Gallery
+                        val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+                        startActivityForResult(intent, REQ_PICK_IMAGE)
+                    }
+                }
+            }.show()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode != Activity.RESULT_OK) return
+        when (requestCode) {
+            REQ_PICK_FILE -> {
+                val uri = data?.data ?: return
+                val name = uri.lastPathSegment ?: "file"
+                addBubble("[Attached file: $name]", isUser = true)
+            }
+            REQ_CAMERA, REQ_PICK_IMAGE -> {
+                addBubble("[Attached image]", isUser = true)
+            }
+        }
+    }
+
+    // ── Send ─────────────────────────────────────────────────────────
     private fun sendFromInput() {
         val text = etMessage.text.toString().trim()
         if (text.isEmpty()) return
         etMessage.text.clear()
         sendMessage(text)
-        // Hide chips after first send
         chipsScroll.visibility = View.GONE
+        // Close model menu if open
+        if (modelMenuOpen) {
+            modelMenuOpen = false
+            modelMenu.visibility = View.GONE
+            modelChev.text = "▾"
+        }
     }
 
     private fun sendMessage(userText: String) {
@@ -191,7 +241,7 @@ class MainActivity : AppCompatActivity() {
 
         uiScope.launch {
             val reply = withContext(Dispatchers.IO) {
-                NvidiaNimClient.ask(apiKey, userText, notifs)
+                NvidiaNimClient.ask(apiKey, userText, notifs, selectedModel)
             }
             stopWorking()
             addBubble(reply.spokenText.ifBlank { "..." }, isUser = false)
@@ -199,10 +249,11 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // ── Bubble (max-width 78%, asymmetric corner, timestamp) ────────
+    // ── Bubble ──────────────────────────────────────────────────────
     private fun addBubble(text: String, isUser: Boolean) {
         val time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
         val density = resources.displayMetrics.density
+        val maxBubbleWidth = (resources.displayMetrics.widthPixels * 0.78).toInt()
 
         val wrap = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -213,18 +264,12 @@ class MainActivity : AppCompatActivity() {
             ).apply { bottomMargin = (12 * density).toInt() }
         }
 
-        val maxBubbleWidth = (resources.displayMetrics.widthPixels * 0.78).toInt()
-
         val bubble = TextView(this).apply {
             this.text = text
             textSize = 15f
-            setPadding(
-                (15 * density).toInt(), (12 * density).toInt(),
-                (15 * density).toInt(), (12 * density).toInt()
-            )
-            setBackgroundResource(
-                if (isUser) R.drawable.bg_bubble_user else R.drawable.bg_bubble_ai
-            )
+            setPadding((15 * density).toInt(), (12 * density).toInt(),
+                (15 * density).toInt(), (12 * density).toInt())
+            setBackgroundResource(if (isUser) R.drawable.bg_bubble_user else R.drawable.bg_bubble_ai)
             setTextColor(ContextCompat.getColor(this@MainActivity,
                 if (isUser) R.color.maith_btn_text else R.color.maith_text))
             maxWidth = maxBubbleWidth
@@ -236,8 +281,7 @@ class MainActivity : AppCompatActivity() {
 
         val timeTv = TextView(this).apply {
             this.text = time
-            textSize = 11f
-            alpha = 0.65f
+            textSize = 11f; alpha = 0.65f
             setTextColor(ContextCompat.getColor(this@MainActivity, R.color.maith_text))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -245,13 +289,12 @@ class MainActivity : AppCompatActivity() {
             ).apply { topMargin = (4 * density).toInt() }
         }
 
-        wrap.addView(bubble)
-        wrap.addView(timeTv)
+        wrap.addView(bubble); wrap.addView(timeTv)
         chatContainer.addView(wrap)
         chatScroll.post { chatScroll.fullScroll(View.FOCUS_DOWN) }
     }
 
-    // ── Working indicator with pulse dot + elapsed timer ────────────
+    // ── Working indicator (pulse dot + elapsed) ──────────────────────
     private fun startWorking() {
         stopWorking()
         val density = resources.displayMetrics.density
@@ -261,25 +304,18 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setBackgroundResource(R.drawable.bg_working)
-            setPadding(
-                (12 * density).toInt(), (8 * density).toInt(),
-                (12 * density).toInt(), (8 * density).toInt()
-            )
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { bottomMargin = (12 * density).toInt() }
+            setPadding((12 * density).toInt(), (8 * density).toInt(),
+                (12 * density).toInt(), (8 * density).toInt())
         }
 
-        // Pulse dot
         val dot = View(this).apply {
             setBackgroundResource(R.drawable.bg_progress_seg_done)
             layoutParams = LinearLayout.LayoutParams(
                 (8 * density).toInt(), (8 * density).toInt()
             ).apply { marginEnd = (8 * density).toInt() }
-            // Animate pulse: alpha 1 → 0.3 → 1
             val pulse = android.view.animation.AlphaAnimation(1f, 0.3f).apply {
-                duration = 600; repeatMode = android.view.animation.Animation.REVERSE
+                duration = 600
+                repeatMode = android.view.animation.Animation.REVERSE
                 repeatCount = android.view.animation.Animation.INFINITE
             }
             startAnimation(pulse)
@@ -293,9 +329,8 @@ class MainActivity : AppCompatActivity() {
 
         container.addView(dot)
         container.addView(workingTextView!!)
-        workingView = container
 
-        // Wrap in LinearLayout for alignment (left-aligned like AI bubble)
+        // Wrap for alignment (START like AI bubble)
         val wrap = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.START
@@ -305,10 +340,11 @@ class MainActivity : AppCompatActivity() {
             ).apply { bottomMargin = (12 * density).toInt() }
         }
         wrap.addView(container)
+        workingWrap = wrap   // ← track the WRAP, not the inner container
+
         chatContainer.addView(wrap)
         chatScroll.post { chatScroll.fullScroll(View.FOCUS_DOWN) }
 
-        // Tick every second: "Working For Xs"
         workingRunnable = object : Runnable {
             override fun run() {
                 val sec = ((System.currentTimeMillis() - workingStartMs) / 1000).toInt()
@@ -322,12 +358,10 @@ class MainActivity : AppCompatActivity() {
     private fun stopWorking() {
         workingRunnable?.let { handler.removeCallbacks(it) }
         workingRunnable = null
-        workingView?.let { v ->
-            val parent = v.parent as? LinearLayout ?: (v.parent?.parent as? LinearLayout)
-            parent?.let { (it.parent as? LinearLayout)?.removeView(it) }
-                ?: (v.parent as? LinearLayout)?.removeView(v)
+        workingWrap?.let { w ->
+            (w.parent as? LinearLayout)?.removeView(w)
         }
-        workingView = null
+        workingWrap = null
         workingTextView = null
     }
 
@@ -347,15 +381,13 @@ class MainActivity : AppCompatActivity() {
     private fun clearChat() {
         stopWorking()
         chatContainer.removeAllViews()
-        // Re-add day label
         val density = resources.displayMetrics.density
         val dayLabel = TextView(this).apply {
             text = "Today"; textSize = 12f; alpha = 0.7f
-            setTextColor(ContextCompat.getColor(this@MainActivity, R.color.maith_text))
             gravity = Gravity.CENTER_HORIZONTAL
+            setTextColor(ContextCompat.getColor(this@MainActivity, R.color.maith_text))
             layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = (8 * density).toInt(); topMargin = (4 * density).toInt() }
         }
         chatContainer.addView(dayLabel)
@@ -363,27 +395,45 @@ class MainActivity : AppCompatActivity() {
         chipsScroll.visibility = View.VISIBLE
     }
 
-    // ── Execute [CMD:...] tags ──────────────────────────────────────
+    // ── Execute [CMD:...] tags ───────────────────────────────────────
     private fun executeCommands(commands: List<String>) {
-        val acc = MaithAccessibilityService.instance ?: return
+        val acc = MaithAccessibilityService.instance
         for (cmd in commands) when {
-            cmd == "SCREENSHOT"      -> acc.takeScreenshot()
-            cmd == "BRIGHTNESS_UP"   -> acc.adjustBrightness(40)
-            cmd == "BRIGHTNESS_DOWN" -> acc.adjustBrightness(-40)
-            cmd.startsWith("OPEN_")  -> acc.openAppByName(cmd.removePrefix("OPEN_"))
+            cmd == "SCREENSHOT" -> acc?.takeScreenshot()
+            cmd == "BRIGHTNESS_UP" -> acc?.adjustBrightness(40)
+            cmd == "BRIGHTNESS_DOWN" -> acc?.adjustBrightness(-40)
+            cmd.startsWith("OPEN_") -> acc?.openAppByName(cmd.removePrefix("OPEN_"))
+            cmd.startsWith("TERMINAL:") -> {
+                val shellCmd = cmd.removePrefix("TERMINAL:")
+                uiScope.launch {
+                    val output = withContext(Dispatchers.IO) { runShell(shellCmd) }
+                    addBubble("[Terminal]\n$output", isUser = false)
+                }
+            }
         }
     }
 
-    // ── Settings dialog (API Key + Overlay toggle) ──────────────────
+    private fun runShell(cmd: String): String {
+        return try {
+            val proc = ProcessBuilder("sh", "-c", cmd)
+                .redirectErrorStream(true)
+                .start()
+            val out = proc.inputStream.bufferedReader().readText()
+            proc.waitFor()
+            out.take(2000).ifBlank { "(no output)" }
+        } catch (e: Exception) {
+            "Error: ${e.message}"
+        }
+    }
+
+    // ── Settings dialog ──────────────────────────────────────────────
     private fun showSettingsDialog() {
         val prefs = getSharedPreferences("maith_prefs", Context.MODE_PRIVATE)
         val density = resources.displayMetrics.density
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(
-                (24 * density).toInt(), (16 * density).toInt(),
-                (24 * density).toInt(), (8 * density).toInt()
-            )
+            setPadding((24 * density).toInt(), (16 * density).toInt(),
+                (24 * density).toInt(), (8 * density).toInt())
         }
         val input = EditText(this).apply {
             hint = "NVIDIA NIM API Key (nvapi-...)"
@@ -394,8 +444,7 @@ class MainActivity : AppCompatActivity() {
             setOnClickListener {
                 if (!Settings.canDrawOverlays(this@MainActivity)) {
                     Toast.makeText(this@MainActivity,
-                        "Enable 'Display Over Other Apps' permission first",
-                        Toast.LENGTH_SHORT).show()
+                        "Enable 'Display Over Other Apps' permission first", Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
                 val svc = Intent(this@MainActivity, OverlayService::class.java)
@@ -404,8 +453,7 @@ class MainActivity : AppCompatActivity() {
                         startForegroundService(svc) else startService(svc)
                     overlayRunning = true; text = "Stop Overlay"
                 } else {
-                    stopService(svc)
-                    overlayRunning = false; text = "Start Overlay"
+                    stopService(svc); overlayRunning = false; text = "Start Overlay"
                 }
             }
         }
@@ -416,9 +464,7 @@ class MainActivity : AppCompatActivity() {
             .setTitle("Settings")
             .setView(layout)
             .setPositiveButton("Save") { _, _ ->
-                prefs.edit()
-                    .putString("nvidia_api_key", input.text.toString().trim())
-                    .apply()
+                prefs.edit().putString("nvidia_api_key", input.text.toString().trim()).apply()
                 Toast.makeText(this, "API key saved", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("Cancel", null)
