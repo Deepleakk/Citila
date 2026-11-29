@@ -18,7 +18,6 @@ import android.view.View
 import android.view.animation.DecelerateInterpolator
 import android.widget.Button
 import android.widget.EditText
-import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -328,9 +327,8 @@ class SetupActivity : AppCompatActivity() {
             if (v is TextView) v.setTextColor(textColor)
             if (v is Button) {
                 v.setTextColor(btnText)
-                // only reset primary buttons
             }
-            if (v is LinearLayout || v is FrameLayout) {
+            if (v is android.view.ViewGroup) {
                 for (i in 0 until v.childCount) walk(v.getChildAt(i))
             }
         }
