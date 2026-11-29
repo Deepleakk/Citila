@@ -1,8 +1,8 @@
 package com.maith.assistant
 
 import android.Manifest
-import Animator
-import AnimatorListenerAdapter
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent

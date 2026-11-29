@@ -203,7 +203,6 @@ class MainActivity : AppCompatActivity() {
     private fun addBubble(text: String, isUser: Boolean) {
         val time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
         val density = resources.displayMetrics.density
-        val maxWidth = (resources.displayMetrics.widthPixels * 0.78).toInt()
 
         val wrap = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -213,6 +212,8 @@ class MainActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = (12 * density).toInt() }
         }
+
+        val maxBubbleWidth = (resources.displayMetrics.widthPixels * 0.78).toInt()
 
         val bubble = TextView(this).apply {
             this.text = text
@@ -226,10 +227,11 @@ class MainActivity : AppCompatActivity() {
             )
             setTextColor(ContextCompat.getColor(this@MainActivity,
                 if (isUser) R.color.maith_btn_text else R.color.maith_text))
+            maxWidth = maxBubbleWidth
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { this.maxWidth = maxWidth }
+            )
         }
 
         val timeTv = TextView(this).apply {
