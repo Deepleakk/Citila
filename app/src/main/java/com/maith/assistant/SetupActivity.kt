@@ -30,8 +30,14 @@ class SetupActivity : AppCompatActivity() {
     private lateinit var btnBack: Button
     private lateinit var btnNext: Button
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("current_step", currentStep)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        currentStep = savedInstanceState?.getInt("current_step") ?: 0
 
         val prefs = getSharedPreferences("maith_prefs", Context.MODE_PRIVATE)
         if (prefs.getBoolean("setup_done", false)) {
@@ -84,6 +90,28 @@ class SetupActivity : AppCompatActivity() {
         }
 
         renderStep()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updatePermissionButtons()
+    }
+
+    private fun updatePermissionButtons() {
+        val micGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        val overlayGranted = Settings.canDrawOverlays(this)
+        val notifGranted = Settings.Secure.getString(contentResolver, "enabled_notification_listeners")?.contains(packageName) == true
+        val accGranted = MaithAccessibilityService.instance != null
+
+        setPermBtnState(findViewById(R.id.btnPermMic), micGranted)
+        setPermBtnState(findViewById(R.id.btnPermOverlay), overlayGranted)
+        setPermBtnState(findViewById(R.id.btnPermNotif), notifGranted)
+        setPermBtnState(findViewById(R.id.btnPermAcc), accGranted)
+    }
+
+    private fun setPermBtnState(btn: Button, granted: Boolean) {
+        btn.text = if (granted) "Allowed" else "Allow"
+        btn.alpha = if (granted) 0.7f else 1.0f
     }
 
     private fun playSplashAnimation() {
