@@ -92,8 +92,9 @@ class OverlayService : Service(), TextToSpeech.OnInitListener {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            x = 80
-            y = 300
+            // Clamp inside screen: start at 24dp from left, 30% from top
+            x = (24 * resources.displayMetrics.density).toInt()
+            y = (resources.displayMetrics.heightPixels * 0.3f).toInt()
         }
 
         var initialX = 0
@@ -111,8 +112,10 @@ class OverlayService : Service(), TextToSpeech.OnInitListener {
                     true
                 }
                 MotionEvent.ACTION_MOVE -> {
-                    params.x = initialX + (event.rawX - initialTouchX).toInt()
-                    params.y = initialY + (event.rawY - initialTouchY).toInt()
+                    val maxX = resources.displayMetrics.widthPixels - bubbleView.width
+                    val maxY = resources.displayMetrics.heightPixels - bubbleView.height
+                    params.x = (initialX + (event.rawX - initialTouchX).toInt()).coerceIn(0, maxX.coerceAtLeast(0))
+                    params.y = (initialY + (event.rawY - initialTouchY).toInt()).coerceIn(0, maxY.coerceAtLeast(0))
                     windowManager.updateViewLayout(bubbleView, params)
                     true
                 }

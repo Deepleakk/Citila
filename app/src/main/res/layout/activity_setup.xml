@@ -52,12 +52,12 @@
             <TextView android:id="@+id/tvStepTitle1"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:text="Choose Your Language"
+                android:text="@string/step1_title"
                 android:textColor="@color/maith_text" android:textSize="24sp" android:textStyle="bold"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="8dp" android:layout_marginBottom="28dp"
-                android:alpha="0.8" android:text="You can change this later in settings"
+                android:alpha="0.8" android:text="@string/step1_sub"
                 android:textColor="@color/maith_text" android:textSize="14sp"/>
 
             <LinearLayout android:id="@+id/optLangEn"
@@ -65,7 +65,7 @@
                 android:layout_marginBottom="12dp" android:background="@drawable/bg_card_active"
                 android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="English"
+                    android:layout_weight="1" android:text="@string/lang_en"
                     android:textColor="@color/maith_text" android:textSize="16sp" android:textStyle="bold"/>
                 <View android:layout_width="22dp" android:layout_height="22dp" android:background="@drawable/bg_mini_light"/>
             </LinearLayout>
@@ -75,7 +75,7 @@
                 android:background="@drawable/bg_card"
                 android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="Bahasa Indonesia"
+                    android:layout_weight="1" android:text="@string/lang_id"
                     android:textColor="@color/maith_text" android:textSize="16sp" android:textStyle="bold"/>
                 <View android:layout_width="22dp" android:layout_height="22dp" android:background="@drawable/bg_mini_light"/>
             </LinearLayout>
@@ -91,12 +91,12 @@
             <TextView android:id="@+id/tvStepTitle2"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:text="Pick Your Theme Color"
+                android:text="@string/step2_title"
                 android:textColor="@color/maith_text" android:textSize="24sp" android:textStyle="bold"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="8dp" android:layout_marginBottom="28dp"
-                android:alpha="0.8" android:text="Pick how the app looks"
+                android:alpha="0.8" android:text="@string/step2_sub"
                 android:textColor="@color/maith_text" android:textSize="14sp"/>
 
             <LinearLayout android:id="@+id/optThemeSystem"
@@ -104,7 +104,7 @@
                 android:layout_marginBottom="12dp" android:background="@drawable/bg_card_active"
                 android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="Follow Device Theme"
+                    android:layout_weight="1" android:text="@string/theme_system"
                     android:textColor="@color/maith_text" android:textSize="16sp" android:textStyle="bold"/>
             </LinearLayout>
             <LinearLayout android:id="@+id/optThemeDark"
@@ -112,7 +112,7 @@
                 android:layout_marginBottom="12dp" android:background="@drawable/bg_card"
                 android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="Dark"
+                    android:layout_weight="1" android:text="@string/theme_dark"
                     android:textColor="@color/maith_text" android:textSize="16sp" android:textStyle="bold"/>
                 <View android:layout_width="22dp" android:layout_height="22dp" android:background="@drawable/bg_mini_dark"/>
             </LinearLayout>
@@ -121,7 +121,7 @@
                 android:background="@drawable/bg_card"
                 android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="Light"
+                    android:layout_weight="1" android:text="@string/theme_light"
                     android:textColor="@color/maith_text" android:textSize="16sp" android:textStyle="bold"/>
                 <View android:layout_width="22dp" android:layout_height="22dp" android:background="@drawable/bg_mini_light"/>
             </LinearLayout>
@@ -138,12 +138,12 @@
                 <TextView android:id="@+id/tvStepTitle3"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:text="Allow Permissions"
+                    android:text="@string/step3_title"
                     android:textColor="@color/maith_text" android:textSize="24sp" android:textStyle="bold"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="8dp" android:layout_marginBottom="28dp"
-                    android:alpha="0.8" android:text="Maith needs these to work properly"
+                    android:alpha="0.8" android:text="@string/step3_sub"
                     android:textColor="@color/maith_text" android:textSize="14sp"/>
 
                 <!-- Notifications -->
@@ -179,12 +179,12 @@
                 <TextView android:id="@+id/tvStepTitle4"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:text="Set Your Call Words"
+                    android:text="@string/step4_title"
                     android:textColor="@color/maith_text" android:textSize="24sp" android:textStyle="bold"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="8dp" android:layout_marginBottom="28dp"
-                    android:alpha="0.8" android:text="Say these anytime to trigger an action"
+                    android:alpha="0.8" android:text="@string/step4_sub"
                     android:textColor="@color/maith_text" android:textSize="14sp"/>
 
                 <LinearLayout android:id="@+id/callWordsContainer"
@@ -198,7 +198,7 @@
                         <EditText android:id="@+id/etCallWord1"
                             android:layout_width="match_parent" android:layout_height="wrap_content"
                             android:background="@drawable/bg_phrase_input" android:padding="12dp"
-                            android:text="Maith, screenshot"
+                            android:text="@string/call_word_1"
                             android:textColor="@color/maith_text" android:textSize="16sp"
                             android:textStyle="bold" android:inputType="text"/>
                         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -208,7 +208,7 @@
                             android:id="@+id/rowAction1">
                             <TextView android:id="@+id/lblAction1"
                                 android:layout_width="0dp" android:layout_height="wrap_content"
-                                android:layout_weight="1" android:text="Take a screenshot"
+                                android:layout_weight="1" android:text="@string/action_screenshot"
                                 android:textColor="@color/maith_text" android:textSize="14sp"/>
                             <TextView android:id="@+id/chevAction1"
                                 android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -220,12 +220,12 @@
                             <TextView android:id="@+id/optAction1Screenshot"
                                 android:layout_width="match_parent" android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp" android:background="@drawable/bg_action_opt_selected"
-                                android:padding="10dp" android:text="Take a screenshot"
+                                android:padding="10dp" android:text="@string/action_screenshot"
                                 android:textColor="@color/maith_btn_text" android:textSize="14sp"/>
                             <TextView android:id="@+id/optAction1Assistant"
                                 android:layout_width="match_parent" android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp" android:background="@drawable/bg_action_opt"
-                                android:padding="10dp" android:text="Open AI assistant"
+                                android:padding="10dp" android:text="@string/action_assistant"
                                 android:textColor="@color/maith_text" android:textSize="14sp"/>
                         </LinearLayout>
                     </LinearLayout>
@@ -237,7 +237,7 @@
                         <EditText android:id="@+id/etCallWord2"
                             android:layout_width="match_parent" android:layout_height="wrap_content"
                             android:background="@drawable/bg_phrase_input" android:padding="12dp"
-                            android:text="Hello Maith"
+                            android:text="@string/call_word_2"
                             android:textColor="@color/maith_text" android:textSize="16sp"
                             android:textStyle="bold" android:inputType="text"/>
                         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -247,7 +247,7 @@
                             android:id="@+id/rowAction2">
                             <TextView android:id="@+id/lblAction2"
                                 android:layout_width="0dp" android:layout_height="wrap_content"
-                                android:layout_weight="1" android:text="Open AI assistant"
+                                android:layout_weight="1" android:text="@string/action_assistant"
                                 android:textColor="@color/maith_text" android:textSize="14sp"/>
                             <TextView android:id="@+id/chevAction2"
                                 android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -259,12 +259,12 @@
                             <TextView android:id="@+id/optAction2Screenshot"
                                 android:layout_width="match_parent" android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp" android:background="@drawable/bg_action_opt"
-                                android:padding="10dp" android:text="Take a screenshot"
+                                android:padding="10dp" android:text="@string/action_screenshot"
                                 android:textColor="@color/maith_text" android:textSize="14sp"/>
                             <TextView android:id="@+id/optAction2Assistant"
                                 android:layout_width="match_parent" android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp" android:background="@drawable/bg_action_opt_selected"
-                                android:padding="10dp" android:text="Open AI assistant"
+                                android:padding="10dp" android:text="@string/action_assistant"
                                 android:textColor="@color/maith_btn_text" android:textSize="14sp"/>
                         </LinearLayout>
                     </LinearLayout>
@@ -275,7 +275,7 @@
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:background="@drawable/bg_card" android:gravity="center" android:padding="16dp">
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="+ Add New Command"
+                        android:text="@string/add_command"
                         android:textColor="@color/maith_text" android:textSize="15sp" android:textStyle="bold"/>
                 </LinearLayout>
             </LinearLayout>
@@ -293,14 +293,16 @@
             android:layout_width="0dp" android:layout_height="56dp"
             android:layout_marginEnd="12dp"
             android:background="@drawable/bg_btn_back"
-            android:text="Back" android:textAllCaps="false"
+            android:backgroundTint="@null"
+            android:text="@string/btn_back" android:textAllCaps="false"
             android:textColor="@color/maith_text" android:textSize="17sp" android:textStyle="bold"
             android:visibility="gone"/>
 
         <Button android:id="@+id/btnNext"
             android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1"
             android:background="@drawable/bg_btn_primary"
-            android:text="Start" android:textAllCaps="false"
+            android:backgroundTint="@null"
+            android:text="@string/btn_start" android:textAllCaps="false"
             android:textColor="@color/maith_btn_text" android:textSize="17sp" android:textStyle="bold"/>
     </LinearLayout>
 

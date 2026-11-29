@@ -74,6 +74,15 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Apply saved language locale
+        val prefs0 = getSharedPreferences("maith_prefs", Context.MODE_PRIVATE)
+        val lang = prefs0.getString("lang", "en") ?: "en"
+        val locale = if (lang == "id") java.util.Locale("id", "ID") else java.util.Locale.ENGLISH
+        androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+            androidx.core.os.LocaleListCompat.forLanguageTags(locale.toLanguageTag())
+        )
+
         setContentView(R.layout.activity_main)
 
         chatContainer = findViewById(R.id.chatContainer)
@@ -86,20 +95,20 @@ class MainActivity : AppCompatActivity() {
         chipsScroll   = findViewById(R.id.chipsScroll)
 
         // Initial greeting
-        addBubble("Hi! I'm Maith. What can I do for you?", isUser = false)
+        addBubble(getString(R.string.chat_greeting), isUser = false)
 
         // Send
         findViewById<TextView>(R.id.btnSend).setOnClickListener { sendFromInput() }
 
         // Chips — fill input (matches HTML)
         findViewById<TextView>(R.id.chipScreenshot).setOnClickListener {
-            etMessage.setText("Take a screenshot"); etMessage.setSelection(etMessage.text.length)
+            etMessage.setText(getString(R.string.chip_screenshot)); etMessage.setSelection(etMessage.text.length)
         }
         findViewById<TextView>(R.id.chipSchedule).setOnClickListener {
-            etMessage.setText("What's on my schedule?"); etMessage.setSelection(etMessage.text.length)
+            etMessage.setText(getString(R.string.chip_schedule)); etMessage.setSelection(etMessage.text.length)
         }
         findViewById<TextView>(R.id.chipSummarize).setOnClickListener {
-            etMessage.setText("Summarize this page"); etMessage.setSelection(etMessage.text.length)
+            etMessage.setText(getString(R.string.chip_summarize)); etMessage.setSelection(etMessage.text.length)
         }
 
         // Attach button — bottom sheet
@@ -167,13 +176,11 @@ class MainActivity : AppCompatActivity() {
 
     // ── Attachment bottom sheet ──────────────────────────────────────
     private fun showAttachSheet() {
-        val prefs = getSharedPreferences("maith_prefs", Context.MODE_PRIVATE)
-        val lang = prefs.getString("lang", "en")
-
-        val items = if (lang == "id")
-            arrayOf("📁  File", "📷  Kamera", "🖼️  Foto")
-        else
-            arrayOf("📁  File", "📷  Camera", "🖼️  Photo")
+        val items = arrayOf(
+            "📁  " + getString(R.string.attach_file),
+            "📷  " + getString(R.string.attach_camera),
+            "🖼️  " + getString(R.string.attach_photo)
+        )
 
         AlertDialog.Builder(this)
             .setItems(items) { _, which ->
@@ -383,7 +390,7 @@ class MainActivity : AppCompatActivity() {
         chatContainer.removeAllViews()
         val density = resources.displayMetrics.density
         val dayLabel = TextView(this).apply {
-            text = "Today"; textSize = 12f; alpha = 0.7f
+            setText(R.string.chat_day); textSize = 12f; alpha = 0.7f
             gravity = Gravity.CENTER_HORIZONTAL
             setTextColor(ContextCompat.getColor(this@MainActivity, R.color.maith_text))
             layoutParams = LinearLayout.LayoutParams(
@@ -391,7 +398,7 @@ class MainActivity : AppCompatActivity() {
             ).apply { bottomMargin = (8 * density).toInt(); topMargin = (4 * density).toInt() }
         }
         chatContainer.addView(dayLabel)
-        addBubble("Hi! I'm Maith. What can I do for you?", isUser = false)
+        addBubble(getString(R.string.chat_greeting), isUser = false)
         chipsScroll.visibility = View.VISIBLE
     }
 
@@ -436,7 +443,7 @@ class MainActivity : AppCompatActivity() {
                 (24 * density).toInt(), (8 * density).toInt())
         }
         val input = EditText(this).apply {
-            hint = "NVIDIA NIM API Key (nvapi-...)"
+            setHint(R.string.settings_api_hint)
             setText(prefs.getString("nvidia_api_key", ""))
         }
         val btnOverlay = Button(this).apply {
@@ -461,13 +468,13 @@ class MainActivity : AppCompatActivity() {
         layout.addView(btnOverlay)
 
         AlertDialog.Builder(this)
-            .setTitle("Settings")
+            .setTitle(R.string.settings_title)
             .setView(layout)
-            .setPositiveButton("Save") { _, _ ->
+            .setPositiveButton(R.string.settings_save) { _, _ ->
                 prefs.edit().putString("nvidia_api_key", input.text.toString().trim()).apply()
                 Toast.makeText(this, "API key saved", Toast.LENGTH_SHORT).show()
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.settings_cancel, null)
             .show()
     }
 

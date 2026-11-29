@@ -40,39 +40,12 @@ class SetupActivity : AppCompatActivity() {
     private lateinit var btnNext: Button
     private lateinit var navBar: LinearLayout
 
-    // Strings for both languages
-    private val strings = mapOf(
-        "en" to mapOf(
-            "step1_title" to "Choose Your Language",
-            "step2_title" to "Pick Your Theme Color",
-            "step3_title" to "Allow Permissions",
-            "step4_title" to "Set Your Call Words",
-            "step1_sub" to "You can change this later in settings",
-            "step2_sub" to "Pick how the app looks",
-            "step3_sub" to "Maith needs these to work properly",
-            "step4_sub" to "Say these anytime to trigger an action",
-            "btn_start" to "Start",
-            "btn_next" to "Next",
-            "btn_finish" to "Finish",
-            "btn_back" to "Back"
-        ),
-        "id" to mapOf(
-            "step1_title" to "Pilih Bahasa",
-            "step2_title" to "Pilih Tema",
-            "step3_title" to "Izinkan Akses",
-            "step4_title" to "Atur Kata Panggilan",
-            "step1_sub" to "Bisa diubah lagi di pengaturan",
-            "step2_sub" to "Pilih tampilan aplikasi",
-            "step3_sub" to "Maith membutuhkan izin ini",
-            "step4_sub" to "Ucapkan ini kapan saja untuk memicu aksi",
-            "btn_start" to "Mulai",
-            "btn_next" to "Lanjut",
-            "btn_finish" to "Selesai",
-            "btn_back" to "Kembali"
+    private fun applyLocale(lang: String) {
+        val locale = if (lang == "id") java.util.Locale("id", "ID") else java.util.Locale.ENGLISH
+        androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+            androidx.core.os.LocaleListCompat.forLanguageTags(locale.toLanguageTag())
         )
-    )
-
-    private fun str(key: String) = strings[selectedLang]?.get(key) ?: strings["en"]!![key]!!
+    }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
@@ -84,6 +57,12 @@ class SetupActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         prefs = getSharedPreferences("maith_prefs", Context.MODE_PRIVATE)
+
+        // Apply saved language locale BEFORE anything else
+        selectedLang = savedInstanceState?.getString("lang")
+            ?: prefs.getString("lang", "en") ?: "en"
+        applyLocale(selectedLang)
+
         if (prefs.getBoolean("setup_done", false)) {
             startActivity(Intent(this, MainActivity::class.java))
             finish(); return
@@ -94,7 +73,7 @@ class SetupActivity : AppCompatActivity() {
         setContentView(R.layout.activity_setup)
 
         currentStep = savedInstanceState?.getInt("step") ?: 0
-        selectedLang = savedInstanceState?.getString("lang") ?: "en"
+        // selectedLang already set above from savedInstanceState or prefs
 
         pages = listOf(
             findViewById(R.id.page0), findViewById(R.id.page1),
@@ -201,11 +180,11 @@ class SetupActivity : AppCompatActivity() {
 
         // Button labels
         btnNext.text = when (currentStep) {
-            0 -> str("btn_start")
-            totalSteps -> str("btn_finish")
-            else -> str("btn_next")
+            0 -> getString(R.string.btn_start)
+            totalSteps -> getString(R.string.btn_finish)
+            else -> getString(R.string.btn_next)
         }
-        btnBack.text = str("btn_back")
+        btnBack.text = getString(R.string.btn_back)
     }
 
     private fun animateBackBtn(show: Boolean, animate: Boolean) {
@@ -243,20 +222,34 @@ class SetupActivity : AppCompatActivity() {
 
     // ── Update all text to current language ─────────────────────────
     private fun updateTexts() {
-        // Step titles & subs
-        setTextSafe(R.id.tvStepTitle1, str("step1_title"))
-        setTextSafe(R.id.tvStepTitle2, str("step2_title"))
-        setTextSafe(R.id.tvStepTitle3, str("step3_title"))
-        setTextSafe(R.id.tvStepTitle4, str("step4_title"))
+        // Button labels (step titles in XML already use @string, but re-set for safety)
         btnNext.text = when (currentStep) {
-            0 -> str("btn_start"); totalSteps -> str("btn_finish"); else -> str("btn_next")
+            0 -> getString(R.string.btn_start)
+            totalSteps -> getString(R.string.btn_finish)
+            else -> getString(R.string.btn_next)
         }
-        btnBack.text = str("btn_back")
+        btnBack.text = getString(R.string.btn_back)
     }
 
-    private fun setTextSafe(id: Int, text: String) {
-        try { findViewById<TextView>(id)?.text = text } catch (_: Exception) {}
+    private fun refreshPermTexts() {
+        if (!::permCards.isInitialized) return
+        for (card in permCards) {
+            val cv = try { findViewById<LinearLayout>(card.cardId) } catch (_: Exception) { null } ?: continue
+            cv.findViewById<TextView>(R.id.tvPermName).setText(card.nameRes)
+            cv.findViewById<TextView>(R.id.tvPermDesc).setText(card.descRes)
+            updatePermBtn(cv.findViewById(R.id.btnAllow), card.isGranted())
+        }
     }
+
+    private fun refreshDropdownTexts() {
+        findViewById<TextView>(R.id.optAction1Screenshot).setText(R.string.action_screenshot)
+        findViewById<TextView>(R.id.optAction1Assistant).setText(R.string.action_assistant)
+        findViewById<TextView>(R.id.optAction2Screenshot).setText(R.string.action_screenshot)
+        findViewById<TextView>(R.id.optAction2Assistant).setText(R.string.action_assistant)
+        findViewById<TextView>(R.id.lblAction1).setText(R.string.action_screenshot)
+        findViewById<TextView>(R.id.lblAction2).setText(R.string.action_assistant)
+    }
+
 
     // ── Language options ────────────────────────────────────────────
     private fun setupLanguageOptions() {
@@ -265,10 +258,14 @@ class SetupActivity : AppCompatActivity() {
 
         fun pick(lang: String) {
             selectedLang = lang
-            prefs.edit().putString("lang", lang).apply()
+            prefs.edit().putString("lang", lang).commit()
+            applyLocale(lang)
             enOpt.setBackgroundResource(if (lang == "en") R.drawable.bg_card_active else R.drawable.bg_card)
             idOpt.setBackgroundResource(if (lang == "id") R.drawable.bg_card_active else R.drawable.bg_card)
+            // Refresh all texts immediately (no recreate thanks to configChanges)
             updateTexts()
+            refreshPermTexts()
+            refreshDropdownTexts()
         }
 
         enOpt.setOnClickListener { pick("en") }
@@ -310,16 +307,96 @@ class SetupActivity : AppCompatActivity() {
             "light" -> AppCompatDelegate.MODE_NIGHT_NO
             else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
         }
+        // commit() synchronous so recreate (if any) reads correct value
+        prefs.edit().putString("theme", key).commit()
         AppCompatDelegate.setDefaultNightMode(mode)
+        // With configChanges="uiMode", activity is NOT recreated,
+        // so manually refresh all colors to match new theme
+        findViewById<View>(R.id.setupRoot).post { refreshAllColors() }
+    }
+
+    private fun refreshAllColors() {
+        val bgColor = ContextCompat.getColor(this, R.color.maith_bg)
+        val textColor = ContextCompat.getColor(this, R.color.maith_text)
+        val btnBg = ContextCompat.getColor(this, R.color.maith_btn_bg)
+        val btnText = ContextCompat.getColor(this, R.color.maith_btn_text)
+
+        findViewById<View>(R.id.setupRoot).setBackgroundColor(bgColor)
+
+        fun walk(v: View) {
+            if (v is TextView) v.setTextColor(textColor)
+            if (v is Button) {
+                v.setTextColor(btnText)
+                // only reset primary buttons
+            }
+            if (v is LinearLayout || v is FrameLayout) {
+                for (i in 0 until v.childCount) walk(v.getChildAt(i))
+            }
+        }
+        // Walk pages + nav + progress
+        findViewById<View>(R.id.pagesContainer).let { walk(it) }
+        walk(navBar)
+        walk(progressBar)
+
+        // Re-apply card backgrounds based on active state
+        listOf(
+            findViewById<LinearLayout>(R.id.optLangEn),
+            findViewById<LinearLayout>(R.id.optLangId),
+            findViewById<LinearLayout>(R.id.optThemeSystem),
+            findViewById<LinearLayout>(R.id.optThemeDark),
+            findViewById<LinearLayout>(R.id.optThemeLight)
+        ).forEach { opt ->
+            val bg = opt.background
+            // re-apply drawable resource so it resolves with new theme
+        }
+
+        // Force redraw of all drawables by re-setting them
+        reapplyDrawableResources()
+
+        // Update permission button states (colors)
+        if (::permCards.isInitialized) {
+            for (card in permCards) {
+                val cv = try { findViewById<LinearLayout>(card.cardId) } catch (_: Exception) { null } ?: continue
+                val btn = cv.findViewById<Button>(R.id.btnAllow)
+                updatePermBtn(btn, card.isGranted())
+            }
+        }
+    }
+
+    private fun reapplyDrawableResources() {
+        // Re-set backgrounds on known option cards so they pick up night colors
+        val sys = findViewById<LinearLayout>(R.id.optThemeSystem)
+        val dark = findViewById<LinearLayout>(R.id.optThemeDark)
+        val light = findViewById<LinearLayout>(R.id.optThemeLight)
+        val key = prefs.getString("theme", "system")
+        val activeRes = R.drawable.bg_card_active
+        val normalRes = R.drawable.bg_card
+        sys.setBackgroundResource(if (key == "system") activeRes else normalRes)
+        dark.setBackgroundResource(if (key == "dark") activeRes else normalRes)
+        light.setBackgroundResource(if (key == "light") activeRes else normalRes)
+
+        val en = findViewById<LinearLayout>(R.id.optLangEn)
+        val id = findViewById<LinearLayout>(R.id.optLangId)
+        val lang = prefs.getString("lang", "en")
+        en.setBackgroundResource(if (lang == "en") activeRes else normalRes)
+        id.setBackgroundResource(if (lang == "id") activeRes else normalRes)
+
+        // Progress segments
+        segs.forEachIndexed { i, v ->
+            v.setBackgroundResource(
+                if (i < currentStep) R.drawable.bg_progress_seg_done else R.drawable.bg_progress_seg
+            )
+        }
+        // Nav buttons
+        btnNext.setBackgroundResource(R.drawable.bg_btn_primary)
+        btnBack.setBackgroundResource(R.drawable.bg_btn_back)
     }
 
     // ── Permission cards ─────────────────────────────────────────────
     private data class PermCard(
         val cardId: Int,
-        val name: String,
-        val nameId: String,
-        val desc: String,
-        val descId: String,
+        val nameRes: Int,
+        val descRes: Int,
         val onClick: () -> Unit,
         val isGranted: () -> Boolean
     )
@@ -330,9 +407,7 @@ class SetupActivity : AppCompatActivity() {
         permCards = listOf(
             PermCard(
                 R.id.cardPermNotif,
-                "Notifications", "Notifikasi",
-                "Show replies and reminders from Maith",
-                "Tampilkan balasan dan pengingat dari Maith",
+                R.string.perm_notif_name, R.string.perm_notif_desc,
                 onClick = { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) },
                 isGranted = {
                     Settings.Secure.getString(contentResolver, "enabled_notification_listeners")
@@ -341,9 +416,7 @@ class SetupActivity : AppCompatActivity() {
             ),
             PermCard(
                 R.id.cardPermMic,
-                "Microphone", "Mikrofon",
-                "So Maith can hear your call words",
-                "Agar Maith dapat mendengar kata panggilan Anda",
+                R.string.perm_mic_name, R.string.perm_mic_desc,
                 onClick = {
                     if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
                         != PackageManager.PERMISSION_GRANTED
@@ -358,9 +431,7 @@ class SetupActivity : AppCompatActivity() {
             ),
             PermCard(
                 R.id.cardPermOverlay,
-                "Display Over Apps", "Tampil di Atas App",
-                "Float Maith over other apps",
-                "Tampilkan Maith mengambang di atas aplikasi lain",
+                R.string.perm_overlay_name, R.string.perm_overlay_desc,
                 onClick = {
                     if (!Settings.canDrawOverlays(this)) {
                         startActivity(
@@ -375,17 +446,13 @@ class SetupActivity : AppCompatActivity() {
             ),
             PermCard(
                 R.id.cardPermAcc,
-                "Accessibility", "Aksesibilitas",
-                "Screenshot, type, and open apps",
-                "Screenshot, mengetik, dan membuka aplikasi",
+                R.string.perm_acc_name, R.string.perm_acc_desc,
                 onClick = { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
                 isGranted = { MaithAccessibilityService.instance != null }
             ),
             PermCard(
                 R.id.cardPermFile,
-                "File Access", "Akses File",
-                "Workspace at /sdcard/maith for Maith's files",
-                "Workspace di /sdcard/maith untuk file Maith",
+                R.string.perm_file_name, R.string.perm_file_desc,
                 onClick = {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         if (!Environment.isExternalStorageManager()) {
@@ -421,8 +488,8 @@ class SetupActivity : AppCompatActivity() {
             val tvDesc = cardView.findViewById<TextView>(R.id.tvPermDesc)
             val btn = cardView.findViewById<Button>(R.id.btnAllow)
 
-            tvName.text = if (selectedLang == "id") card.nameId else card.name
-            tvDesc.text = if (selectedLang == "id") card.descId else card.desc
+            tvName.setText(card.nameRes)
+            tvDesc.setText(card.descRes)
             btn.setOnClickListener { card.onClick() }
             updatePermBtn(btn, card.isGranted())
         }
@@ -436,18 +503,14 @@ class SetupActivity : AppCompatActivity() {
             val tvName = cardView.findViewById<TextView>(R.id.tvPermName)
             val tvDesc = cardView.findViewById<TextView>(R.id.tvPermDesc)
             val btn = cardView.findViewById<Button>(R.id.btnAllow)
-            tvName.text = if (selectedLang == "id") card.nameId else card.name
-            tvDesc.text = if (selectedLang == "id") card.descId else card.desc
+            tvName.setText(card.nameRes)
+            tvDesc.setText(card.descRes)
             updatePermBtn(btn, card.isGranted())
         }
     }
 
     private fun updatePermBtn(btn: Button, granted: Boolean) {
-        btn.text = if (granted) {
-            if (selectedLang == "id") "Diizinkan" else "Allowed"
-        } else {
-            if (selectedLang == "id") "Izinkan" else "Allow"
-        }
+        btn.setText(if (granted) R.string.btn_allowed else R.string.btn_allow)
         btn.setBackgroundResource(
             if (granted) R.drawable.bg_pill_btn_granted else R.drawable.bg_pill_btn
         )
@@ -462,24 +525,24 @@ class SetupActivity : AppCompatActivity() {
         setupDropdown(
             rowId = R.id.rowAction1, chevId = R.id.chevAction1,
             panelId = R.id.panelAction1,
-            opt1Id = R.id.optAction1Screenshot, opt1Label = "Take a screenshot",
-            opt2Id = R.id.optAction1Assistant, opt2Label = "Open AI assistant",
-            defaultLabel = "Take a screenshot"
+            opt1Id = R.id.optAction1Screenshot, opt1Res = R.string.action_screenshot,
+            opt2Id = R.id.optAction1Assistant,  opt2Res = R.string.action_assistant,
+            defaultRes = R.string.action_screenshot
         )
         setupDropdown(
             rowId = R.id.rowAction2, chevId = R.id.chevAction2,
             panelId = R.id.panelAction2,
-            opt1Id = R.id.optAction2Screenshot, opt1Label = "Take a screenshot",
-            opt2Id = R.id.optAction2Assistant, opt2Label = "Open AI assistant",
-            defaultLabel = "Open AI assistant"
+            opt1Id = R.id.optAction2Screenshot, opt1Res = R.string.action_screenshot,
+            opt2Id = R.id.optAction2Assistant,  opt2Res = R.string.action_assistant,
+            defaultRes = R.string.action_assistant
         )
     }
 
     private fun setupDropdown(
         rowId: Int, chevId: Int, panelId: Int,
-        opt1Id: Int, opt1Label: String,
-        opt2Id: Int, opt2Label: String,
-        defaultLabel: String
+        opt1Id: Int, opt1Res: Int,
+        opt2Id: Int, opt2Res: Int,
+        defaultRes: Int
     ) {
         val row   = findViewById<LinearLayout>(rowId)
         val lblTv = row.getChildAt(0) as TextView
@@ -488,6 +551,9 @@ class SetupActivity : AppCompatActivity() {
         val opt1  = findViewById<TextView>(opt1Id)
         val opt2  = findViewById<TextView>(opt2Id)
 
+        opt1.setText(opt1Res)
+        opt2.setText(opt2Res)
+
         var open = false
         row.setOnClickListener {
             open = !open
@@ -495,8 +561,8 @@ class SetupActivity : AppCompatActivity() {
             chev.text = if (open) "▴" else "▾"
         }
 
-        fun selectOpt(selected: TextView, label: String) {
-            lblTv.text = label
+        fun selectOpt(selected: TextView, resId: Int) {
+            lblTv.setText(resId)
             selected.setBackgroundResource(R.drawable.bg_action_opt_selected)
             selected.setTextColor(ContextCompat.getColor(this, R.color.maith_btn_text))
             val other = if (selected == opt1) opt2 else opt1
@@ -505,10 +571,10 @@ class SetupActivity : AppCompatActivity() {
             open = false; panel.visibility = View.GONE; chev.text = "▾"
         }
 
-        opt1.setOnClickListener { selectOpt(opt1, opt1Label) }
-        opt2.setOnClickListener { selectOpt(opt2, opt2Label) }
-        if (defaultLabel == opt1Label) selectOpt(opt1, opt1Label)
-        else selectOpt(opt2, opt2Label)
+        opt1.setOnClickListener { selectOpt(opt1, opt1Res) }
+        opt2.setOnClickListener { selectOpt(opt2, opt2Res) }
+        if (defaultRes == opt1Res) selectOpt(opt1, opt1Res)
+        else selectOpt(opt2, opt2Res)
     }
 
     // ── Add New Command ─────────────────────────────────────────────
@@ -527,7 +593,7 @@ class SetupActivity : AppCompatActivity() {
                 ).apply { bottomMargin = (12 * density).toInt() }
             }
             val input = EditText(this).apply {
-                hint = if (selectedLang == "id") "Kata panggilan baru..." else "New call word..."
+                setHint(R.string.new_call_word_hint)
                 setBackgroundResource(R.drawable.bg_phrase_input)
                 setPadding(24, 24, 24, 24)
                 setTextColor(ContextCompat.getColor(this@SetupActivity, R.color.maith_text))

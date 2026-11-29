@@ -17,7 +17,7 @@
             android:id="@+id/tvPermName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Permission"
+            android:text="@string/perm_notif_name"
             android:textColor="@color/maith_text"
             android:textSize="16sp"
             android:textStyle="bold"/>
@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:alpha="0.8"
-            android:text="Description"
+            android:text="@string/perm_notif_desc"
             android:textColor="@color/maith_text"
             android:textSize="13sp"/>
     </LinearLayout>
@@ -38,9 +38,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_pill_btn"
+        android:backgroundTint="@null"
         android:paddingHorizontal="20dp"
         android:paddingVertical="10dp"
-        android:text="Allow"
+        android:text="@string/btn_allow"
         android:textAllCaps="false"
         android:textColor="@color/maith_btn_text"
         android:textSize="14sp"

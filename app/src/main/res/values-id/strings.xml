@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">Maith Assistant</string>
+    <string name="accessibility_description">Memungkinkan Maith mengambil screenshot dan membuka aplikasi saat diminta.</string>
+
+    <!-- Setup step 1: Bahasa -->
+    <string name="step1_title">Pilih Bahasa</string>
+    <string name="step1_sub">Bisa diubah lagi nanti di pengaturan</string>
+    <string name="lang_en">English</string>
+    <string name="lang_id">Bahasa Indonesia</string>
+
+    <!-- Setup step 2: Tema -->
+    <string name="step2_title">Pilih Tema</string>
+    <string name="step2_sub">Pilih tampilan aplikasi</string>
+    <string name="theme_system">Ikuti Tema Perangkat</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="theme_light">Terang</string>
+
+    <!-- Setup step 3: Izin -->
+    <string name="step3_title">Izinkan Akses</string>
+    <string name="step3_sub">Maith membutuhkan izin ini agar berfungsi</string>
+    <string name="perm_notif_name">Notifikasi</string>
+    <string name="perm_notif_desc">Tampilkan balasan dan pengingat dari Maith</string>
+    <string name="perm_mic_name">Mikrofon</string>
+    <string name="perm_mic_desc">Agar Maith bisa mendengar kata panggilanmu</string>
+    <string name="perm_overlay_name">Tampil di Atas App</string>
+    <string name="perm_overlay_desc">Maith mengambang di atas aplikasi lain</string>
+    <string name="perm_acc_name">Aksesibilitas</string>
+    <string name="perm_acc_desc">Screenshot, mengetik, dan membuka aplikasi</string>
+    <string name="perm_file_name">Akses File</string>
+    <string name="perm_file_desc">Workspace di /sdcard/maith untuk file Maith</string>
+    <string name="btn_allow">Izinkan</string>
+    <string name="btn_allowed">Diizinkan</string>
+
+    <!-- Setup step 4: Kata Panggilan -->
+    <string name="step4_title">Atur Kata Panggilan</string>
+    <string name="step4_sub">Ucapkan ini kapan saja untuk memicu aksi</string>
+    <string name="call_word_1">Maith, screenshot</string>
+    <string name="call_word_2">Halo Maith</string>
+    <string name="action_screenshot">Ambil screenshot</string>
+    <string name="action_assistant">Buka asisten AI</string>
+    <string name="add_command">+ Tambah Perintah Baru</string>
+    <string name="new_call_word_hint">Kata panggilan baru...</string>
+
+    <!-- Tombol navigasi -->
+    <string name="btn_start">Mulai</string>
+    <string name="btn_next">Lanjut</string>
+    <string name="btn_finish">Selesai</string>
+    <string name="btn_back">Kembali</string>
+
+    <!-- Chat -->
+    <string name="chat_greeting">Halo! Aku Maith. Ada yang bisa kubantu?</string>
+    <string name="chat_day">Hari ini</string>
+    <string name="chat_hint">Pesan ke Maith</string>
+    <string name="chip_screenshot">Ambil screenshot</string>
+    <string name="chip_schedule">Apa jadwalku?</string>
+    <string name="chip_summarize">Ringkas halaman ini</string>
+    <string name="panel_menu">Menu</string>
+    <string name="panel_recent">TERAKHIR</string>
+    <string name="panel_new_chat">Chat baru</string>
+    <string name="panel_settings">Pengaturan</string>
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_api_hint">NVIDIA NIM API Key (nvapi-...)</string>
+    <string name="settings_save">Simpan</string>
+    <string name="settings_cancel">Batal</string>
+    <string name="attach_file">File</string>
+    <string name="attach_camera">Kamera</string>
+    <string name="attach_photo">Foto</string>
+</resources>
