@@ -91,8 +91,8 @@ class SetupActivity : AppCompatActivity() {
 
         pages = listOf(
             findViewById(R.id.page0), findViewById(R.id.page1),
-            findViewById(R.id.page2), findViewById(R.id.page3), findViewById(R.id.page4),
-            findViewById(R.id.page5), findViewById(R.id.page6)
+            findViewById(R.id.page2), findViewById(R.id.page3), findViewById(R.id.page5),
+            findViewById(R.id.page6)
         )
         progressBar = findViewById(R.id.progressBar)
         segs = listOf(
