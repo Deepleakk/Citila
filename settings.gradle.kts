@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MaithAssistant"
+rootProject.name = "Plumeria"
 include(":app")

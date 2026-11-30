@@ -333,7 +333,7 @@ class MainActivity : AppCompatActivity() {
         }
         val ico = TextView(this).apply { text = icon; textSize = 14f
             setTextColor(ContextCompat.getColor(this@MainActivity, R.color.maith_accent)) }
-        val name = TextView(this).apply { text = title; textSize = 13f; textStyle = android.graphics.Typeface.BOLD
+        val name = TextView(this).apply { text = title; textSize = 13f; setTypeface(null, android.graphics.Typeface.BOLD)
             setTextColor(ContextCompat.getColor(this@MainActivity, R.color.maith_text))
             setPadding((8 * density).toInt(), 0, 0, 0) }
         val chev = TextView(this).apply { text = "▾"; textSize = 11f

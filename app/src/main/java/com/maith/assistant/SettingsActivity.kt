@@ -343,7 +343,7 @@ class SettingsActivity : AppCompatActivity() {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             }
             txt.addView(TextView(this).apply {
-                text = name; textSize = 14.5f; textStyle = android.graphics.Typeface.BOLD
+                text = name; textSize = 14.5f; setTypeface(null, android.graphics.Typeface.BOLD)
                 setTextColor(ContextCompat.getColor(this@SettingsActivity, R.color.maith_text))
             })
             txt.addView(TextView(this).apply {
@@ -353,8 +353,8 @@ class SettingsActivity : AppCompatActivity() {
             card.addView(txt)
             val openBtn = Button(this).apply {
                 text = "Open"
-                textAllCaps = false
-                setBackgroundResource(R.drawable/bg_card)
+                isAllCaps = false
+                setBackgroundResource(R.drawable.bg_card)
                 backgroundTintList = null
                 setTextColor(ContextCompat.getColor(this@SettingsActivity, R.color.maith_text))
                 setPadding((16 * density).toInt(), (8 * density).toInt(), (16 * density).toInt(), (8 * density).toInt())

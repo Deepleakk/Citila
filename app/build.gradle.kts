@@ -8,7 +8,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.maith.assistant"
+        applicationId = "com.plumeria.assistant"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
