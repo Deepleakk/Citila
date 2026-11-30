@@ -149,7 +149,7 @@ class SetupActivity : AppCompatActivity() {
                     .putString("call_word_assistant", cw2)
                     .putString("lang", selectedLang)
                     .putBoolean("setup_done", true)
-                    .apply()
+                    .commit()  // synchronous — prevents setup loop if MainActivity crashes
                 startActivity(Intent(this, MainActivity::class.java))
                 finish()
             }
@@ -502,11 +502,7 @@ class SetupActivity : AppCompatActivity() {
         val lblTv = row.getChildAt(0) as TextView
         val chev  = findViewById<TextView>(chevId)
         val panel = findViewById<LinearLayout>(panelId)
-        val opt1  = findViewById<TextView>(opt1Id)
-        val opt2  = findViewById<TextView>(opt2Id)
-
-        opt1.setText(opt1Res)
-        opt2.setText(opt2Res)
+        val opts  = (0 until panel.childCount).map { panel.getChildAt(it) as TextView }
 
         var open = false
         row.setOnClickListener {
@@ -515,20 +511,21 @@ class SetupActivity : AppCompatActivity() {
             chev.text = if (open) "▴" else "▾"
         }
 
-        fun selectOpt(selected: TextView, resId: Int) {
-            lblTv.setText(resId)
-            selected.setBackgroundResource(R.drawable.bg_action_opt_selected)
-            selected.setTextColor(ContextCompat.getColor(this, R.color.maith_btn_text))
-            val other = if (selected == opt1) opt2 else opt1
-            other.setBackgroundResource(R.drawable.bg_action_opt)
-            other.setTextColor(ContextCompat.getColor(this, R.color.maith_text))
+        fun selectOpt(selected: TextView) {
+            lblTv.text = selected.text
+            opts.forEach { o ->
+                val isSel = o === selected
+                o.setBackgroundResource(if (isSel) R.drawable.bg_action_opt_selected else R.drawable.bg_action_opt)
+                o.setTextColor(ContextCompat.getColor(this,
+                    if (isSel) R.color.maith_on_accent else R.color.maith_text))
+            }
             open = false; panel.visibility = View.GONE; chev.text = "▾"
         }
 
-        opt1.setOnClickListener { selectOpt(opt1, opt1Res) }
-        opt2.setOnClickListener { selectOpt(opt2, opt2Res) }
-        if (defaultRes == opt1Res) selectOpt(opt1, opt1Res)
-        else selectOpt(opt2, opt2Res)
+        opts.forEach { o -> o.setOnClickListener { selectOpt(o) } }
+        // Select default
+        val def = opts.find { it.text == getString(defaultRes) } ?: opts.first()
+        selectOpt(def)
     }
 
     // ── Add New Command ─────────────────────────────────────────────

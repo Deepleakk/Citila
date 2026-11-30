@@ -11,6 +11,9 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
 import android.os.Looper
 import android.provider.MediaStore
 import android.provider.Settings
@@ -63,6 +66,7 @@ class MainActivity : AppCompatActivity() {
 
     private val uiScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val handler = Handler(Looper.getMainLooper())
+    private var speechRecognizer: SpeechRecognizer? = null
     private var overlayRunning = false
     private var modelMenuOpen = false
     private var selectedModel = "meta/llama-3.1-70b-instruct"
@@ -112,6 +116,9 @@ class MainActivity : AppCompatActivity() {
 
         // Attach button — bottom sheet
         findViewById<TextView>(R.id.btnAttach).setOnClickListener { showAttachSheet() }
+
+        // Voice input button
+        findViewById<TextView>(R.id.btnVoice).setOnClickListener { startVoiceInput() }
 
         // Model selector
         findViewById<LinearLayout>(R.id.modelBtn).setOnClickListener {
@@ -208,6 +215,47 @@ class MainActivity : AppCompatActivity() {
             .setDuration(250).setInterpolator(DecelerateInterpolator())
             .withEndAction { sidePanel.visibility = View.GONE }
             .start()
+    }
+
+    // ── Voice input via SpeechRecognizer ─────────────────────────────
+    private fun startVoiceInput() {
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+            Toast.makeText(this, "Voice recognition tidak tersedia", Toast.LENGTH_SHORT).show()
+            return
+        }
+        speechRecognizer?.destroy()
+        speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this).apply {
+            setRecognitionListener(object : RecognitionListener {
+                override fun onReadyForSpeech(p: Bundle?) {}
+                override fun onBeginningOfSpeech() {}
+                override fun onRmsChanged(r: Float) {}
+                override fun onBufferReceived(b: ByteArray?) {}
+                override fun onEndOfSpeech() {}
+                override fun onError(error: Int) {
+                    Toast.makeText(this@MainActivity, "Dengerin ulang…", Toast.LENGTH_SHORT).show()
+                }
+                override fun onResults(results: Bundle?) {
+                    val spoken = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                        ?.firstOrNull().orEmpty()
+                    if (spoken.isNotBlank()) {
+                        etMessage.setText(spoken)
+                        etMessage.setSelection(etMessage.text.length)
+                    }
+                }
+                override fun onPartialResults(p: Bundle?) {
+                    val partial = p?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
+                    if (partial.isNotBlank()) etMessage.setText(partial)
+                }
+                override fun onEvent(e: Int, p: Bundle?) {}
+            })
+        }
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "id-ID")
+            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+        }
+        speechRecognizer?.startListening(intent)
+        Toast.makeText(this, "Dengerin…", Toast.LENGTH_SHORT).show()
     }
 
     // ── Attachment bottom sheet ──────────────────────────────────────
@@ -598,5 +646,6 @@ class MainActivity : AppCompatActivity() {
         super.onDestroy()
         uiScope.cancel()
         workingRunnable?.let { handler.removeCallbacks(it) }
+        speechRecognizer?.destroy()
     }
 }

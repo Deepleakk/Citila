@@ -269,6 +269,31 @@
                                 android:layout_marginTop="4dp" android:background="@drawable/bg_action_opt"
                                 android:padding="10dp" android:text="@string/action_assistant"
                                 android:textColor="@color/maith_text" android:textSize="13sp"/>
+                            <TextView android:id="@+id/optAction1OpenApp"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:background="@drawable/bg_action_opt"
+                                android:padding="10dp" android:text="@string/action_open_app"
+                                android:textColor="@color/maith_text" android:textSize="13sp"/>
+                            <TextView android:id="@+id/optAction1Record"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:background="@drawable/bg_action_opt"
+                                android:padding="10dp" android:text="@string/action_record"
+                                android:textColor="@color/maith_text" android:textSize="13sp"/>
+                            <TextView android:id="@+id/optAction1BrightUp"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:background="@drawable/bg_action_opt"
+                                android:padding="10dp" android:text="@string/action_bright_up"
+                                android:textColor="@color/maith_text" android:textSize="13sp"/>
+                            <TextView android:id="@+id/optAction1BrightDown"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:background="@drawable/bg_action_opt"
+                                android:padding="10dp" android:text="@string/action_bright_down"
+                                android:textColor="@color/maith_text" android:textSize="13sp"/>
+                            <TextView android:id="@+id/optAction1Terminal"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:background="@drawable/bg_action_opt"
+                                android:padding="10dp" android:text="@string/action_terminal"
+                                android:textColor="@color/maith_text" android:textSize="13sp"/>
                         </LinearLayout>
                     </LinearLayout>
 
@@ -307,6 +332,31 @@
                                 android:layout_marginTop="4dp" android:background="@drawable/bg_action_opt_selected"
                                 android:padding="10dp" android:text="@string/action_assistant"
                                 android:textColor="@color/maith_on_accent" android:textSize="13sp"/>
+                            <TextView android:id="@+id/optAction2OpenApp"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:background="@drawable/bg_action_opt"
+                                android:padding="10dp" android:text="@string/action_open_app"
+                                android:textColor="@color/maith_text" android:textSize="13sp"/>
+                            <TextView android:id="@+id/optAction2Record"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:background="@drawable/bg_action_opt"
+                                android:padding="10dp" android:text="@string/action_record"
+                                android:textColor="@color/maith_text" android:textSize="13sp"/>
+                            <TextView android:id="@+id/optAction2BrightUp"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:background="@drawable/bg_action_opt"
+                                android:padding="10dp" android:text="@string/action_bright_up"
+                                android:textColor="@color/maith_text" android:textSize="13sp"/>
+                            <TextView android:id="@+id/optAction2BrightDown"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:background="@drawable/bg_action_opt"
+                                android:padding="10dp" android:text="@string/action_bright_down"
+                                android:textColor="@color/maith_text" android:textSize="13sp"/>
+                            <TextView android:id="@+id/optAction2Terminal"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:background="@drawable/bg_action_opt"
+                                android:padding="10dp" android:text="@string/action_terminal"
+                                android:textColor="@color/maith_text" android:textSize="13sp"/>
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>

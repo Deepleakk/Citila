@@ -17,7 +17,7 @@
 
     <!-- Setup step 3: Permissions -->
     <string name="step3_title">About You</string>
-    <string name="step3_sub">Maith will use this to greet you personally</string>
+    <string name="step3_sub">Citila will use this to greet you personally</string>
     <string name="perm_notif_name">Notifications</string>
     <string name="perm_notif_desc">Show replies and reminders from Maith</string>
     <string name="perm_mic_name">Microphone</string>
@@ -50,7 +50,7 @@
     <!-- Chat -->
     <string name="chat_greeting">Hi! I\'m Maith. What can I do for you?</string>
     <string name="chat_day">Today</string>
-    <string name="chat_hint">Message Maith</string>
+    <string name="chat_hint">Message Citila</string>
     <string name="chip_screenshot">Take a screenshot</string>
     <string name="chip_schedule">What\'s on my schedule?</string>
     <string name="chip_summarize">Summarize this page</string>
@@ -78,4 +78,10 @@
     <string name="step5_title">Set Your Call Words</string>
     <string name="step5_sub">Say these anytime to trigger an action</string>
     <string name="settings_saved">Saved ✓</string>
+
+    <string name="action_open_app">Open app…</string>
+    <string name="action_record">Record screen</string>
+    <string name="action_bright_up">Brightness up</string>
+    <string name="action_bright_down">Brightness down</string>
+    <string name="action_terminal">Run terminal…</string>
 </resources>

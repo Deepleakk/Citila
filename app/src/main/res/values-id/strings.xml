@@ -17,7 +17,7 @@
 
     <!-- Setup step 3: Izin -->
     <string name="step3_title">Tentang Kamu</string>
-    <string name="step3_sub">Maith akan memanggilmu secara personal</string>
+    <string name="step3_sub">Citila akan memanggilmu secara personal</string>
     <string name="perm_notif_name">Notifikasi</string>
     <string name="perm_notif_desc">Tampilkan balasan dan pengingat dari Maith</string>
     <string name="perm_mic_name">Mikrofon</string>
@@ -33,7 +33,7 @@
 
     <!-- Setup step 4: Kata Panggilan -->
     <string name="step4_title">Izinkan Akses</string>
-    <string name="step4_sub">Maith membutuhkan izin ini agar berfungsi</string>
+    <string name="step4_sub">Citila membutuhkan izin ini agar berfungsi</string>
     <string name="call_word_1">Maith, screenshot</string>
     <string name="call_word_2">Halo Maith</string>
     <string name="action_screenshot">Ambil screenshot</string>
@@ -50,7 +50,7 @@
     <!-- Chat -->
     <string name="chat_greeting">Halo! Aku Maith. Ada yang bisa kubantu?</string>
     <string name="chat_day">Hari ini</string>
-    <string name="chat_hint">Pesan ke Maith</string>
+    <string name="chat_hint">Pesan ke Citila</string>
     <string name="chip_screenshot">Ambil screenshot</string>
     <string name="chip_schedule">Apa jadwalku?</string>
     <string name="chip_summarize">Ringkas halaman ini</string>
@@ -78,4 +78,10 @@
     <string name="step5_title">Atur Kata Panggilan</string>
     <string name="step5_sub">Ucapkan ini kapan saja untuk memicu aksi</string>
     <string name="settings_saved">Tersimpan ✓</string>
+
+    <string name="action_open_app">Buka aplikasi…</string>
+    <string name="action_record">Rekam layar</string>
+    <string name="action_bright_up">Terangkan layar</string>
+    <string name="action_bright_down">Redupkan layar</string>
+    <string name="action_terminal">Jalankan terminal…</string>
 </resources>
