@@ -132,7 +132,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.btnMenu).setOnClickListener { openPanel() }
         findViewById<TextView>(R.id.btnClosePanel).setOnClickListener { closePanel() }
         findViewById<LinearLayout>(R.id.btnNewChat).setOnClickListener { clearChat(); closePanel() }
-        findViewById<LinearLayout>(R.id.btnPanelSettings).setOnClickListener {
+        findViewById<TextView>(R.id.btnPanelSettings).setOnClickListener {
             closePanel()
             startActivity(Intent(this, SettingsActivity::class.java))
         }

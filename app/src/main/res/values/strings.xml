@@ -9,15 +9,15 @@
     <string name="lang_id">Bahasa Indonesia</string>
 
     <!-- Setup step 2: Theme -->
-    <string name="step2_title">Pick Your Theme Color</string>
-    <string name="step2_sub">Pick how the app looks</string>
+    <string name="step2_title">About you</string>
+    <string name="step2_sub">Citila will greet you personally</string>
     <string name="theme_system">Follow Device Theme</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_light">Light</string>
 
     <!-- Setup step 3: Permissions -->
-    <string name="step3_title">About You</string>
-    <string name="step3_sub">Citila will use this to greet you personally</string>
+    <string name="step3_title">Permissions</string>
+    <string name="step3_sub">Citila needs these to help you</string>
     <string name="perm_notif_name">Notifications</string>
     <string name="perm_notif_desc">Show replies and reminders from Maith</string>
     <string name="perm_mic_name">Microphone</string>
@@ -32,8 +32,8 @@
     <string name="btn_allowed">Allowed</string>
 
     <!-- Setup step 4: Call Words -->
-    <string name="step4_title">Allow Permissions</string>
-    <string name="step4_sub">Maith needs these to work properly</string>
+    <string name="step4_title">Call words</string>
+    <string name="step4_sub">Say these anytime to trigger an action</string>
     <string name="call_word_1">Maith, screenshot</string>
     <string name="call_word_2">Hello Maith</string>
     <string name="action_screenshot">Take a screenshot</string>
@@ -48,7 +48,7 @@
     <string name="btn_back">Back</string>
 
     <!-- Chat -->
-    <string name="chat_greeting">Hi! I\'m Maith. What can I do for you?</string>
+    <string name="chat_greeting">Hi! I\'m Citila. What can I do for you?</string>
     <string name="chat_day">Today</string>
     <string name="chat_hint">Message Citila</string>
     <string name="chip_screenshot">Take a screenshot</string>

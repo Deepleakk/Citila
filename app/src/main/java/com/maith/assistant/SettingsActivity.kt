@@ -49,11 +49,7 @@ class SettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Apply theme
-        when (getSharedPreferences("maith_prefs", Context.MODE_PRIVATE).getString("theme", "system")) {
-            "dark" -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            "light" -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-            else -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-        }
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES) // dark only
         setContentView(R.layout.activity_settings)
         prefs = getSharedPreferences("maith_prefs", Context.MODE_PRIVATE)
 
@@ -172,34 +168,16 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun setupAppearancePage() {
-        val sys = findViewById<LinearLayout>(R.id.optThemeSys2)
-        val light = findViewById<LinearLayout>(R.id.optThemeLight2)
-        val dark = findViewById<LinearLayout>(R.id.optThemeDark2)
+        // Dark mode only — theme options removed. Language only.
         val en = findViewById<LinearLayout>(R.id.optLangEn2)
         val id = findViewById<LinearLayout>(R.id.optLangId2)
 
-        fun refreshThemeSel() {
-            val t = prefs.getString("theme", "system")
-            sys.setBackgroundResource(if (t == "system") R.drawable.bg_card_active else R.drawable.bg_card)
-            light.setBackgroundResource(if (t == "light") R.drawable.bg_card_active else R.drawable.bg_card)
-            dark.setBackgroundResource(if (t == "dark") R.drawable.bg_card_active else R.drawable.bg_card)
-        }
         fun refreshLangSel() {
             val l = prefs.getString("lang", "en")
             en.setBackgroundResource(if (l == "en") R.drawable.bg_card_active else R.drawable.bg_card)
             id.setBackgroundResource(if (l == "id") R.drawable.bg_card_active else R.drawable.bg_card)
         }
-        refreshThemeSel(); refreshLangSel()
-
-        fun pickTheme(v: String, mode: Int) {
-            prefs.edit().putString("theme", v).commit()
-            AppCompatDelegate.setDefaultNightMode(mode)
-            refreshThemeSel()
-        }
-        sys.setOnClickListener { pickTheme("system", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM) }
-        light.setOnClickListener { pickTheme("light", AppCompatDelegate.MODE_NIGHT_NO) }
-        dark.setOnClickListener { pickTheme("dark", AppCompatDelegate.MODE_NIGHT_YES) }
-
+        refreshLangSel()
         en.setOnClickListener { prefs.edit().putString("lang", "en").commit(); refreshLangSel(); recreate() }
         id.setOnClickListener { prefs.edit().putString("lang", "id").commit(); refreshLangSel(); recreate() }
     }

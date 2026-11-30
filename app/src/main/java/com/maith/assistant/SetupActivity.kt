@@ -41,7 +41,7 @@ class SetupActivity : AppCompatActivity() {
     }
 
     private var currentStep = 0
-    private val totalSteps = 5
+    private val totalSteps = 4
     private lateinit var prefs: SharedPreferences
     private var selectedLang = "en"
 
@@ -97,8 +97,7 @@ class SetupActivity : AppCompatActivity() {
 
         pages = listOf(
             findViewById(R.id.page0), findViewById(R.id.page1),
-            findViewById(R.id.page2), findViewById(R.id.page3), findViewById(R.id.page5),
-            findViewById(R.id.page6)
+            findViewById(R.id.page2), findViewById(R.id.page3), findViewById(R.id.page4)
         )
         progressBar = findViewById(R.id.progressBar)
         segs = listOf(
@@ -119,18 +118,13 @@ class SetupActivity : AppCompatActivity() {
             navBar.animate().translationY(0f)
                 .setStartDelay(900).setDuration(600)
                 .setInterpolator(DecelerateInterpolator()).start()
-            // Wordmark pop (spring-like overshoot) + tagline fade-up
-            val wm = findViewById<TextView>(R.id.tvWordmark)
+            // Handwriting reveal animation on SplashView + fade-in tagline & chips
+            val sv = findViewById<SplashView>(R.id.splashView)
             val tl = findViewById<TextView>(R.id.tvTagline)
-            wm.scaleX = 0.7f; wm.scaleY = 0.7f
-            wm.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                .setDuration(700)
-                .setInterpolator(android.view.animation.OvershootInterpolator(1.6f))
-                .start()
-            tl.animate().alpha(1f).translationY(0f)
-                .setStartDelay(400).setDuration(500)
-                .setInterpolator(DecelerateInterpolator()).start()
-            tl.translationY = 12f
+            val chips = findViewById<LinearLayout>(R.id.splashChips)
+            sv.post { sv.playAnimation() }
+            tl.animate().alpha(1f).setStartDelay(1200).setDuration(600).start()
+            chips.animate().alpha(1f).setStartDelay(1600).setDuration(600).start()
         }
 
         btnNext.setOnClickListener {
@@ -174,7 +168,6 @@ class SetupActivity : AppCompatActivity() {
         findViewById<EditText>(R.id.etUserBirthday).setText(prefs.getString("user_birthday", ""))
 
         setupLanguageOptions()
-        setupThemeOptions()
         setupPermCards()
         setupCallWordDropdowns()
         setupAddCommand()
@@ -311,45 +304,9 @@ class SetupActivity : AppCompatActivity() {
         idOpt.setOnClickListener { pick("id") }
     }
 
-    // ── Theme options (smooth color transition via window background) ─
-    private fun setupThemeOptions() {
-        val sys = findViewById<LinearLayout>(R.id.optThemeSystem)
-        val dark = findViewById<LinearLayout>(R.id.optThemeDark)
-        val light = findViewById<LinearLayout>(R.id.optThemeLight)
-        val all = listOf(sys, dark, light)
-
-        fun pick(active: LinearLayout, modeKey: String) {
-            all.forEach {
-                it.setBackgroundResource(
-                    if (it == active) R.drawable.bg_card_active else R.drawable.bg_card
-                )
-            }
-            prefs.edit().putString("theme", modeKey).apply()
-            applyThemeMode(modeKey)
-        }
-
-        sys.setOnClickListener { pick(sys, "system") }
-        dark.setOnClickListener { pick(dark, "dark") }
-        light.setOnClickListener { pick(light, "light") }
-
-        // Set initial active state from prefs
-        when (prefs.getString("theme", "system")) {
-            "dark" -> dark.setBackgroundResource(R.drawable.bg_card_active)
-            "light" -> light.setBackgroundResource(R.drawable.bg_card_active)
-            else -> sys.setBackgroundResource(R.drawable.bg_card_active)
-        }
-    }
-
     private fun applyThemeMode(key: String) {
-        val mode = when (key) {
-            "dark" -> AppCompatDelegate.MODE_NIGHT_YES
-            "light" -> AppCompatDelegate.MODE_NIGHT_NO
-            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-        }
-        // commit() synchronous so the recreate reads the correct value
-        prefs.edit().putString("theme", key).commit()
-        AppCompatDelegate.setDefaultNightMode(mode)
-        // uiMode is NOT in configChanges → activity recreates → values-night auto-applies
+        // Dark mode only — always force night
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
     }
 
     // ── Permission cards ─────────────────────────────────────────────

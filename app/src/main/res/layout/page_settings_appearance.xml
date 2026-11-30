@@ -18,29 +18,9 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:padding="16dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp" android:text="THEME"
+                android:visibility="gone" android:text="THEME"
                 android:textColor="@color/maith_muted" android:textSize="11sp" android:textStyle="bold"/>
-            <LinearLayout android:id="@+id/optThemeSys2" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp" android:background="@drawable/bg_card_active"
-                android:gravity="center_vertical" android:orientation="horizontal" android:padding="15dp">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="@string/theme_system" android:textColor="@color/maith_text" android:textSize="15sp" android:textStyle="bold"/>
-                <View android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/bg_mini_sys"/>
-            </LinearLayout>
-            <LinearLayout android:id="@+id/optThemeLight2" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp" android:background="@drawable/bg_card"
-                android:gravity="center_vertical" android:orientation="horizontal" android:padding="15dp">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="@string/theme_light" android:textColor="@color/maith_text" android:textSize="15sp" android:textStyle="bold"/>
-                <View android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/bg_mini_light"/>
-            </LinearLayout>
-            <LinearLayout android:id="@+id/optThemeDark2" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:background="@drawable/bg_card" android:gravity="center_vertical" android:orientation="horizontal" android:padding="15dp">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="@string/theme_dark" android:textColor="@color/maith_text" android:textSize="15sp" android:textStyle="bold"/>
-                <View android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/bg_mini_dark"/>
-            </LinearLayout>
-
+                                    
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="14dp" android:layout_marginBottom="8dp" android:text="LANGUAGE"
                 android:textColor="@color/maith_muted" android:textSize="11sp" android:textStyle="bold"/>

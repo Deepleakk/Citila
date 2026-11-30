@@ -34,29 +34,45 @@
         android:layout_height="match_parent"
         android:clipChildren="true">
 
-        <!-- Page 0: Splash -->
+        <!-- Page 0: Splash with handwriting animation -->
         <FrameLayout android:id="@+id/page0"
             android:layout_width="match_parent" android:layout_height="match_parent">
             <LinearLayout
-                android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_gravity="center" android:orientation="vertical"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="vertical"
                 android:gravity="center">
-                <TextView
-                    android:id="@+id/tvWordmark"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:fontFamily="@font/caveat_semibold"
-                    android:text="Citila"
-                    android:textColor="@color/maith_accent"
-                    android:textSize="88sp"
-                    android:alpha="0" />
+                <com.maith.assistant.SplashView
+                    android:id="@+id/splashView"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp" />
                 <TextView
                     android:id="@+id/tvTagline"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="10dp"
                     android:text="your pocket assistant"
                     android:textColor="@color/maith_muted"
                     android:textSize="15sp"
                     android:alpha="0" />
+                <!-- feature chips so the box isn't empty -->
+                <LinearLayout
+                    android:id="@+id/splashChips"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:orientation="horizontal"
+                    android:alpha="0">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp" android:background="@drawable/bg_chip"
+                        android:paddingHorizontal="12dp" android:paddingVertical="6dp"
+                        android:text="🎤 voice wake word" android:textColor="@color/maith_muted" android:textSize="12sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp" android:background="@drawable/bg_chip"
+                        android:paddingHorizontal="12dp" android:paddingVertical="6dp"
+                        android:text="📱 control your phone" android:textColor="@color/maith_muted" android:textSize="12sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chip"
+                        android:paddingHorizontal="12dp" android:paddingVertical="6dp"
+                        android:text="💬 chat naturally" android:textColor="@color/maith_muted" android:textSize="12sp"/>
+                </LinearLayout>
             </LinearLayout>
         </FrameLayout>
 
@@ -98,7 +114,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Page 2: Theme -->
+        <!-- Page 3: About you -->
         <LinearLayout android:id="@+id/page2"
             android:layout_width="match_parent" android:layout_height="match_parent"
             android:orientation="vertical" android:paddingHorizontal="24dp"
@@ -113,52 +129,6 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="6dp" android:layout_marginBottom="26dp"
                 android:text="@string/step2_sub"
-                android:textColor="@color/maith_muted" android:textSize="14sp"/>
-
-            <LinearLayout android:id="@+id/optThemeSystem"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp" android:background="@drawable/bg_card_active"
-                android:orientation="horizontal" android:gravity="center_vertical" android:padding="15dp">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="@string/theme_system"
-                    android:textColor="@color/maith_text" android:textSize="15sp" android:textStyle="bold"/>
-                <View android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/bg_mini_sys"/>
-            </LinearLayout>
-            <LinearLayout android:id="@+id/optThemeLight"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp" android:background="@drawable/bg_card"
-                android:orientation="horizontal" android:gravity="center_vertical" android:padding="15dp">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="@string/theme_light"
-                    android:textColor="@color/maith_text" android:textSize="15sp" android:textStyle="bold"/>
-                <View android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/bg_mini_light"/>
-            </LinearLayout>
-            <LinearLayout android:id="@+id/optThemeDark"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:background="@drawable/bg_card" android:orientation="horizontal"
-                android:gravity="center_vertical" android:padding="15dp">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="@string/theme_dark"
-                    android:textColor="@color/maith_text" android:textSize="15sp" android:textStyle="bold"/>
-                <View android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/bg_mini_dark"/>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Page 3: About you -->
-        <LinearLayout android:id="@+id/page3"
-            android:layout_width="match_parent" android:layout_height="match_parent"
-            android:orientation="vertical" android:paddingHorizontal="24dp"
-            android:paddingTop="72dp" android:paddingBottom="120dp"
-            android:translationX="100000dp">
-            <TextView android:id="@+id/tvStepTitle3"
-                android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:text="@string/step3_title"
-                android:textColor="@color/maith_text" android:textSize="22sp" android:textStyle="bold"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="6dp" android:layout_marginBottom="26dp"
-                android:text="@string/step3_sub"
                 android:textColor="@color/maith_muted" android:textSize="14sp"/>
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -189,7 +159,32 @@
         </LinearLayout>
 
         <!-- Page 4: Permissions -->
-        <ScrollView android:id="@+id/page5"
+        <ScrollView android:id="@+id/page3"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:translationX="100000dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:paddingHorizontal="24dp"
+                android:paddingTop="72dp" android:paddingBottom="120dp">
+                <TextView android:id="@+id/tvStepTitle3"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:text="@string/step3_title"
+                    android:textColor="@color/maith_text" android:textSize="22sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="6dp" android:layout_marginBottom="26dp"
+                    android:text="@string/step3_sub"
+                    android:textColor="@color/maith_muted" android:textSize="14sp"/>
+                <include layout="@layout/item_perm_card" android:id="@+id/cardPermNotif"/>
+                <include layout="@layout/item_perm_card" android:id="@+id/cardPermMic" android:layout_marginTop="10dp"/>
+                <include layout="@layout/item_perm_card" android:id="@+id/cardPermOverlay" android:layout_marginTop="10dp"/>
+                <include layout="@layout/item_perm_card" android:id="@+id/cardPermAcc" android:layout_marginTop="10dp"/>
+                <include layout="@layout/item_perm_card" android:id="@+id/cardPermFile" android:layout_marginTop="10dp"/>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Page 5: Call words -->
+        <ScrollView android:id="@+id/page4"
             android:layout_width="match_parent" android:layout_height="match_parent"
             android:translationX="100000dp">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -204,31 +199,6 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="6dp" android:layout_marginBottom="26dp"
                     android:text="@string/step4_sub"
-                    android:textColor="@color/maith_muted" android:textSize="14sp"/>
-                <include layout="@layout/item_perm_card" android:id="@+id/cardPermNotif"/>
-                <include layout="@layout/item_perm_card" android:id="@+id/cardPermMic" android:layout_marginTop="10dp"/>
-                <include layout="@layout/item_perm_card" android:id="@+id/cardPermOverlay" android:layout_marginTop="10dp"/>
-                <include layout="@layout/item_perm_card" android:id="@+id/cardPermAcc" android:layout_marginTop="10dp"/>
-                <include layout="@layout/item_perm_card" android:id="@+id/cardPermFile" android:layout_marginTop="10dp"/>
-            </LinearLayout>
-        </ScrollView>
-
-        <!-- Page 5: Call words -->
-        <ScrollView android:id="@+id/page6"
-            android:layout_width="match_parent" android:layout_height="match_parent"
-            android:translationX="100000dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="vertical" android:paddingHorizontal="24dp"
-                android:paddingTop="72dp" android:paddingBottom="120dp">
-                <TextView android:id="@+id/tvStepTitle5"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:text="@string/step5_title"
-                    android:textColor="@color/maith_text" android:textSize="22sp" android:textStyle="bold"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="6dp" android:layout_marginBottom="26dp"
-                    android:text="@string/step5_sub"
                     android:textColor="@color/maith_muted" android:textSize="14sp"/>
 
                 <LinearLayout android:id="@+id/callWordsContainer"

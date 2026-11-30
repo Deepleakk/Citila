@@ -9,15 +9,15 @@
     <string name="lang_id">Bahasa Indonesia</string>
 
     <!-- Setup step 2: Tema -->
-    <string name="step2_title">Pilih Tema</string>
-    <string name="step2_sub">Pilih tampilan aplikasi</string>
+    <string name="step2_title">Tentang kamu</string>
+    <string name="step2_sub">Citila akan menyapamu secara personal</string>
     <string name="theme_system">Ikuti Tema Perangkat</string>
     <string name="theme_dark">Gelap</string>
     <string name="theme_light">Terang</string>
 
     <!-- Setup step 3: Izin -->
-    <string name="step3_title">Tentang Kamu</string>
-    <string name="step3_sub">Citila akan memanggilmu secara personal</string>
+    <string name="step3_title">Izin</string>
+    <string name="step3_sub">Citila membutuhkan ini untuk membantu</string>
     <string name="perm_notif_name">Notifikasi</string>
     <string name="perm_notif_desc">Tampilkan balasan dan pengingat dari Maith</string>
     <string name="perm_mic_name">Mikrofon</string>
@@ -32,8 +32,8 @@
     <string name="btn_allowed">Diizinkan</string>
 
     <!-- Setup step 4: Kata Panggilan -->
-    <string name="step4_title">Izinkan Akses</string>
-    <string name="step4_sub">Citila membutuhkan izin ini agar berfungsi</string>
+    <string name="step4_title">Kata panggilan</string>
+    <string name="step4_sub">Ucapkan ini kapan saja untuk memicu aksi</string>
     <string name="call_word_1">Maith, screenshot</string>
     <string name="call_word_2">Halo Maith</string>
     <string name="action_screenshot">Ambil screenshot</string>
@@ -48,7 +48,7 @@
     <string name="btn_back">Kembali</string>
 
     <!-- Chat -->
-    <string name="chat_greeting">Halo! Aku Maith. Ada yang bisa kubantu?</string>
+    <string name="chat_greeting">Halo! Aku Citila. Ada yang bisa kubantu?</string>
     <string name="chat_day">Hari ini</string>
     <string name="chat_hint">Pesan ke Citila</string>
     <string name="chip_screenshot">Ambil screenshot</string>
