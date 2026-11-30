@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Plumeria"
+rootProject.name = "Citila"
 include(":app")

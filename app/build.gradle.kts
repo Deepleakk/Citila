@@ -8,11 +8,11 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.plumeria.assistant"
+        applicationId = "com.citila"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
-        versionName = "beta-0.1"
+        versionName = "0.0.1"
     }
 
     buildTypes {
