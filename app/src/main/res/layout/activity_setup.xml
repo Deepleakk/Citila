@@ -45,7 +45,7 @@
                     android:id="@+id/tvWordmark"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:fontFamily="@font/caveat_semibold"
-                    android:text="Maith"
+                    android:text="Citila"
                     android:textColor="@color/maith_accent"
                     android:textSize="88sp"
                     android:alpha="0" />

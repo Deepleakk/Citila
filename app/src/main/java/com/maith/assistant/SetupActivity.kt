@@ -53,9 +53,11 @@ class SetupActivity : AppCompatActivity() {
     private lateinit var btnNext: Button
     private lateinit var navBar: LinearLayout
 
+    private var lastAppliedLang = ""
     private fun applyLocale(lang: String) {
-        // Language is applied via attachBaseContext (createConfigurationContext).
-        // When user changes language mid-setup, recreate to reload resources.
+        // Only recreate if the language actually changed (prevents recreate loop)
+        if (lang == lastAppliedLang) return
+        lastAppliedLang = lang
         val locale = if (lang == "id") java.util.Locale("id", "ID") else java.util.Locale.ENGLISH
         java.util.Locale.setDefault(locale)
         recreate()
@@ -75,7 +77,11 @@ class SetupActivity : AppCompatActivity() {
         // Apply saved language locale BEFORE anything else
         selectedLang = savedInstanceState?.getString("lang")
             ?: prefs.getString("lang", "en") ?: "en"
-        applyLocale(selectedLang)
+        // NOTE: do NOT call applyLocale() here — attachBaseContext already applied
+        // the locale, and applyLocale() calls recreate() which causes an infinite loop.
+        java.util.Locale.setDefault(
+            if (selectedLang == "id") java.util.Locale("id", "ID") else java.util.Locale.ENGLISH)
+        lastAppliedLang = selectedLang  // mark as applied so applyLocale won't recreate
 
         if (prefs.getBoolean("setup_done", false)) {
             startActivity(Intent(this, MainActivity::class.java))
