@@ -108,13 +108,23 @@ class SetupActivity : AppCompatActivity() {
         updateTexts()
 
         if (currentStep == 0) {
+            // Nav slides up after splash
             navBar.translationY = resources.displayMetrics.heightPixels * 1.2f
             navBar.animate().translationY(0f)
-                .setStartDelay(2800).setDuration(800)
+                .setStartDelay(900).setDuration(600)
                 .setInterpolator(DecelerateInterpolator()).start()
-            // Start WelcomeView animation
-            val wv = findViewById<WelcomeView>(R.id.welcomeView)
-            wv.post { wv.startAnimation() }
+            // Wordmark pop (spring-like overshoot) + tagline fade-up
+            val wm = findViewById<TextView>(R.id.tvWordmark)
+            val tl = findViewById<TextView>(R.id.tvTagline)
+            wm.scaleX = 0.7f; wm.scaleY = 0.7f
+            wm.animate().alpha(1f).scaleX(1f).scaleY(1f)
+                .setDuration(700)
+                .setInterpolator(android.view.animation.OvershootInterpolator(1.6f))
+                .start()
+            tl.animate().alpha(1f).translationY(0f)
+                .setStartDelay(400).setDuration(500)
+                .setInterpolator(DecelerateInterpolator()).start()
+            tl.translationY = 12f
         }
 
         btnNext.setOnClickListener {
@@ -182,7 +192,7 @@ class SetupActivity : AppCompatActivity() {
     private fun renderStep(animate: Boolean) {
         // Progress bar slide
         val progressTarget = if (currentStep > 0) 0f else
-            (-150 * resources.displayMetrics.density)
+            (-60 * resources.displayMetrics.density)
         if (animate) {
             progressBar.animate().translationY(progressTarget).setDuration(500)
                 .setInterpolator(DecelerateInterpolator()).start()

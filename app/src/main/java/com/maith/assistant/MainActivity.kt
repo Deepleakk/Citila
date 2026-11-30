@@ -57,7 +57,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var sidePanel: LinearLayout
     private lateinit var tvModelName: TextView
     private lateinit var modelChev: TextView
-    private lateinit var modelMenu: LinearLayout
+    private lateinit var modelMenu: ScrollView
+    private lateinit var modelMenuList: LinearLayout
     private lateinit var chipsScroll: HorizontalScrollView
 
     private val uiScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -89,6 +90,7 @@ class MainActivity : AppCompatActivity() {
         tvModelName   = findViewById(R.id.tvModelName)
         modelChev     = findViewById(R.id.modelChev)
         modelMenu     = findViewById(R.id.modelMenu)
+        modelMenuList = findViewById(R.id.modelMenuList)
         chipsScroll   = findViewById(R.id.chipsScroll)
 
         // Initial greeting
@@ -124,7 +126,8 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.btnClosePanel).setOnClickListener { closePanel() }
         findViewById<LinearLayout>(R.id.btnNewChat).setOnClickListener { clearChat(); closePanel() }
         findViewById<LinearLayout>(R.id.btnPanelSettings).setOnClickListener {
-            closePanel(); showSettingsDialog()
+            closePanel()
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
     }
 
@@ -159,7 +162,7 @@ class MainActivity : AppCompatActivity() {
         availableModels.addAll(modelList)
         if (selectedModel !in modelList) selectedModel = modelList.first()
 
-        modelMenu.removeAllViews()
+        modelMenuList.removeAllViews()
         val density = resources.displayMetrics.density
         modelList.forEachIndexed { i, model ->
             val tv = TextView(this).apply {
@@ -186,7 +189,7 @@ class MainActivity : AppCompatActivity() {
                     modelChev.text = "▾"
                 }
             }
-            modelMenu.addView(tv)
+            modelMenuList.addView(tv)
         }
         tvModelName.text = selectedModel
     }
@@ -285,9 +288,88 @@ class MainActivity : AppCompatActivity() {
                     NvidiaNimClient.loadSystemPrompt(this@MainActivity))
             }
             stopWorking()
+            // Show thinking step card if AI produced [THINK:...]
+            if (reply.thinking.isNotBlank()) {
+                addStepCard("❊", "Thinking", reply.thinking, open = false)
+            }
+            // Show a tool step card per command
+            for (cmd in reply.commands) {
+                val label = when {
+                    cmd == "SCREENSHOT" -> "Screenshot"
+                    cmd == "BRIGHTNESS_UP" -> "Brightness +"
+                    cmd == "BRIGHTNESS_DOWN" -> "Brightness −"
+                    cmd.startsWith("OPEN_") -> "Open ${cmd.removePrefix("OPEN_")}"
+                    cmd.startsWith("TERMINAL:") -> "Terminal"
+                    else -> cmd
+                }
+                val detail = "CMD:$cmd"
+                addStepCard("◈", label, detail, open = true)
+            }
             addBubble(reply.spokenText.ifBlank { "..." }, isUser = false)
             executeCommands(reply.commands)
         }
+    }
+
+    // ── Expandable step card (thinking / tool) ──────────────────────
+    private fun addStepCard(icon: String, title: String, detail: String, open: Boolean) {
+        val density = resources.displayMetrics.density
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundResource(R.drawable.bg_working)
+            layoutParams = LinearLayout.LayoutParams(
+                (resources.displayMetrics.widthPixels * 0.82).toInt(),
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                gravity = Gravity.START
+                bottomMargin = (10 * density).toInt()
+            }
+        }
+
+        val head = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding((14 * density).toInt(), (10 * density).toInt(),
+                (14 * density).toInt(), (10 * density).toInt())
+        }
+        val ico = TextView(this).apply { text = icon; textSize = 14f
+            setTextColor(ContextCompat.getColor(this@MainActivity, R.color.maith_accent)) }
+        val name = TextView(this).apply { text = title; textSize = 13f; textStyle = android.graphics.Typeface.BOLD
+            setTextColor(ContextCompat.getColor(this@MainActivity, R.color.maith_text))
+            setPadding((8 * density).toInt(), 0, 0, 0) }
+        val chev = TextView(this).apply { text = "▾"; textSize = 11f
+            setTextColor(ContextCompat.getColor(this@MainActivity, R.color.maith_muted)) }
+        head.addView(ico); head.addView(name)
+        head.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        // re-add: we need icon+name left, chev right → use a wrapper
+        val headRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding((14 * density).toInt(), (10 * density).toInt(),
+                (14 * density).toInt(), (10 * density).toInt())
+            addView(ico); addView(name)
+            val spacer = View(this@MainActivity)
+            spacer.layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
+            addView(spacer); addView(chev)
+        }
+
+        val body = TextView(this).apply {
+            text = detail
+            textSize = 12.5f
+            setTextColor(ContextCompat.getColor(this@MainActivity, R.color.maith_muted))
+            setPadding((14 * density).toInt(), 0, (14 * density).toInt(), (10 * density).toInt())
+            visibility = if (open) View.VISIBLE else View.GONE
+        }
+
+        card.addView(headRow)
+        card.addView(body)
+        headRow.setOnClickListener {
+            val nowVisible = body.visibility != View.VISIBLE
+            body.visibility = if (nowVisible) View.VISIBLE else View.GONE
+            chev.text = if (nowVisible) "▴" else "▾"
+        }
+
+        chatContainer.addView(card)
+        chatScroll.post { chatScroll.fullScroll(View.FOCUS_DOWN) }
     }
 
     // ── Bubble ──────────────────────────────────────────────────────

@@ -77,4 +77,5 @@
     <!-- Setup step 5: Kata Panggilan -->
     <string name="step5_title">Atur Kata Panggilan</string>
     <string name="step5_sub">Ucapkan ini kapan saja untuk memicu aksi</string>
+    <string name="settings_saved">Tersimpan ✓</string>
 </resources>

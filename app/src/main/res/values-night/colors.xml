@@ -1,9 +1,17 @@
 <resources>
-    <color name="maith_bg">#2B2838</color>
-    <color name="maith_text">#D9CDF2</color>
-    <color name="maith_card">#3A3650</color>
-    <color name="maith_card_border">#5A5378</color>
-    <color name="maith_btn_bg">#D9CDF2</color>
-    <color name="maith_btn_text">#2B2838</color>
-    <color name="maith_accent">#D9CDF2</color>
+    <color name="maith_bg">#171310</color>
+    <color name="maith_surface">#221D18</color>
+    <color name="maith_surface_2">#2C2620</color>
+    <color name="maith_text">#EFE8DD</color>
+    <color name="maith_muted">#9A9083</color>
+    <color name="maith_border">#38312A</color>
+    <color name="maith_accent">#E07B4F</color>
+    <color name="maith_accent_hover">#EB8D66</color>
+    <color name="maith_on_accent">#201510</color>
+    <color name="maith_accent_soft">#3B2A1F</color>
+
+    <color name="maith_card">#221D18</color>
+    <color name="maith_card_border">#38312A</color>
+    <color name="maith_btn_bg">#E07B4F</color>
+    <color name="maith_btn_text">#201510</color>
 </resources>

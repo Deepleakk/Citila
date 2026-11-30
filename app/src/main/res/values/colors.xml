@@ -1,9 +1,18 @@
 <resources>
-    <color name="maith_bg">#FFACA8</color>
-    <color name="maith_text">#800020</color>
-    <color name="maith_card">#FFD0CC</color>
-    <color name="maith_card_border">#E89A95</color>
-    <color name="maith_btn_bg">#800020</color>
-    <color name="maith_btn_text">#FFACA8</color>
-    <color name="maith_accent">#800020</color>
+    <color name="maith_bg">#FAF7F1</color>
+    <color name="maith_surface">#FFFFFF</color>
+    <color name="maith_surface_2">#F2EDE4</color>
+    <color name="maith_text">#23201B</color>
+    <color name="maith_muted">#8B8172</color>
+    <color name="maith_border">#E8E1D4</color>
+    <color name="maith_accent">#B4552D</color>
+    <color name="maith_accent_hover">#9E4825</color>
+    <color name="maith_on_accent">#FFF9F4</color>
+    <color name="maith_accent_soft">#F6E8DF</color>
+
+    <!-- legacy aliases used by old drawables/code -->
+    <color name="maith_card">#FFFFFF</color>
+    <color name="maith_card_border">#E8E1D4</color>
+    <color name="maith_btn_bg">#B4552D</color>
+    <color name="maith_btn_text">#FFF9F4</color>
 </resources>

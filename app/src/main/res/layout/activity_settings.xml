@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settingsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/maith_bg"
+    android:fitsSystemWindows="true">
+
+    <FrameLayout
+        android:id="@+id/settingsPages"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="true">
+
+        <!-- PAGE 0: main menu -->
+        <ScrollView android:id="@+id/sp0" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:paddingBottom="32dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:orientation="horizontal"
+                    android:paddingHorizontal="14dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+                    <TextView android:id="@+id/btnBackMain" android:layout_width="38dp" android:layout_height="38dp"
+                        android:gravity="center" android:text="←" android:textColor="@color/maith_text" android:textSize="19sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp" android:text="@string/settings_title"
+                        android:textColor="@color/maith_text" android:textSize="17sp" android:textStyle="bold"/>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/maith_border"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp" android:paddingHorizontal="6dp"
+                        android:text="GENERAL" android:textColor="@color/maith_muted"
+                        android:textSize="11sp" android:textStyle="bold"/>
+
+                    <!-- AI -->
+                    <LinearLayout android:id="@+id/rowAi" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp" android:background="@drawable/bg_card"
+                        android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+                        <TextView android:layout_width="34dp" android:layout_height="34dp" android:gravity="center"
+                            android:background="@drawable/bg_action_opt_selected" android:text="🤖"
+                            android:textColor="@color/maith_on_accent" android:textSize="17sp"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:layout_marginStart="13dp" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="AI Model" android:textColor="@color/maith_text" android:textSize="14sp" android:textStyle="bold"/>
+                            <TextView android:id="@+id/tvAiDesc" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="API key &amp; model" android:textColor="@color/maith_muted" android:textSize="12sp"
+                                android:singleLine="true" android:ellipsize="end"/>
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="›" android:textColor="@color/maith_muted" android:textSize="15sp"/>
+                    </LinearLayout>
+
+                    <!-- Appearance -->
+                    <LinearLayout android:id="@+id/rowAppearance" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp" android:background="@drawable/bg_card"
+                        android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+                        <TextView android:layout_width="34dp" android:layout_height="34dp" android:gravity="center"
+                            android:background="@drawable/bg_action_opt_selected" android:text="🎨"
+                            android:textColor="@color/maith_on_accent" android:textSize="17sp"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:layout_marginStart="13dp" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Appearance" android:textColor="@color/maith_text" android:textSize="14sp" android:textStyle="bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Theme &amp; language" android:textColor="@color/maith_muted" android:textSize="12sp"/>
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="›" android:textColor="@color/maith_muted" android:textSize="15sp"/>
+                    </LinearLayout>
+
+                    <!-- Personality -->
+                    <LinearLayout android:id="@+id/rowPersonality" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp" android:background="@drawable/bg_card"
+                        android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+                        <TextView android:layout_width="34dp" android:layout_height="34dp" android:gravity="center"
+                            android:background="@drawable/bg_action_opt_selected" android:text="💜"
+                            android:textColor="@color/maith_on_accent" android:textSize="17sp"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:layout_marginStart="13dp" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Personality" android:textColor="@color/maith_text" android:textSize="14sp" android:textStyle="bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Persona, your name &amp; birthday" android:textColor="@color/maith_muted" android:textSize="12sp"/>
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="›" android:textColor="@color/maith_muted" android:textSize="15sp"/>
+                    </LinearLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:layout_marginBottom="8dp" android:paddingHorizontal="6dp"
+                        android:text="ASSISTANT" android:textColor="@color/maith_muted"
+                        android:textSize="11sp" android:textStyle="bold"/>
+
+                    <!-- Toggles -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp" android:background="@drawable/bg_card"
+                        android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Floating overlay" android:textColor="@color/maith_text" android:textSize="14sp" android:textStyle="bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Maith bubble over other apps" android:textColor="@color/maith_muted" android:textSize="12sp"/>
+                        </LinearLayout>
+                        <Switch android:id="@+id/swOverlay" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp" android:background="@drawable/bg_card"
+                        android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Voice wake word" android:textColor="@color/maith_text" android:textSize="14sp" android:textStyle="bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Say &quot;Maith&quot; to activate" android:textColor="@color/maith_muted" android:textSize="12sp"/>
+                        </LinearLayout>
+                        <Switch android:id="@+id/swWake" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:background="@drawable/bg_card"
+                        android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Read notifications" android:textColor="@color/maith_text" android:textSize="14sp" android:textStyle="bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Summarize new alerts" android:textColor="@color/maith_muted" android:textSize="12sp"/>
+                        </LinearLayout>
+                        <Switch android:id="@+id/swNotif" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:paddingHorizontal="6dp"
+                        android:text="SYSTEM" android:textColor="@color/maith_muted"
+                        android:textSize="11sp" android:textStyle="bold"/>
+
+                    <LinearLayout android:id="@+id/rowPerms" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp" android:background="@drawable/bg_card"
+                        android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+                        <TextView android:layout_width="34dp" android:layout_height="34dp" android:gravity="center"
+                            android:background="@drawable/bg_action_opt_selected" android:text="🔑"
+                            android:textColor="@color/maith_on_accent" android:textSize="17sp"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:layout_marginStart="13dp" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Permissions" android:textColor="@color/maith_text" android:textSize="14sp" android:textStyle="bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Overlay, accessibility, files…" android:textColor="@color/maith_muted" android:textSize="12sp"/>
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="›" android:textColor="@color/maith_muted" android:textSize="15sp"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/rowData" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:background="@drawable/bg_card"
+                        android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+                        <TextView android:layout_width="34dp" android:layout_height="34dp" android:gravity="center"
+                            android:background="@drawable/bg_action_opt_selected" android:text="🗑️"
+                            android:textColor="@color/maith_on_accent" android:textSize="17sp"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:layout_marginStart="13dp" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Data" android:textColor="@color/maith_text" android:textSize="14sp" android:textStyle="bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Reset setup &amp; clear chats" android:textColor="@color/maith_muted" android:textSize="12sp"/>
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="›" android:textColor="@color/maith_muted" android:textSize="15sp"/>
+                    </LinearLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal" android:layout_marginTop="14dp"
+                        android:text="Maith Assistant · beta-0.1" android:textColor="@color/maith_muted" android:textSize="12sp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- PAGE 1: AI -->
+        <include layout="@layout/page_settings_ai" android:id="@+id/sp1"/>
+        <!-- PAGE 2: Appearance -->
+        <include layout="@layout/page_settings_appearance" android:id="@+id/sp2"/>
+        <!-- PAGE 3: Personality -->
+        <include layout="@layout/page_settings_personality" android:id="@+id/sp3"/>
+        <!-- PAGE 4: Permissions -->
+        <include layout="@layout/page_settings_perms" android:id="@+id/sp4"/>
+        <!-- PAGE 5: Data -->
+        <include layout="@layout/page_settings_data" android:id="@+id/sp5"/>
+    </FrameLayout>
+
+</FrameLayout>

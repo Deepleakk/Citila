@@ -3,21 +3,22 @@
         <item name="android:windowBackground">@color/maith_bg</item>
         <item name="android:statusBarColor">@color/maith_bg</item>
         <item name="android:navigationBarColor">@color/maith_bg</item>
-        <!-- Override Material defaults so buttons don't get purple tint -->
-        <item name="colorPrimary">@color/maith_btn_bg</item>
-        <item name="colorPrimaryVariant">@color/maith_btn_bg</item>
-        <item name="colorOnPrimary">@color/maith_btn_text</item>
-        <item name="colorSecondary">@color/maith_btn_bg</item>
-        <item name="colorSecondaryVariant">@color/maith_btn_bg</item>
-        <item name="colorOnSecondary">@color/maith_btn_text</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="colorPrimary">@color/maith_accent</item>
+        <item name="colorPrimaryVariant">@color/maith_accent</item>
+        <item name="colorOnPrimary">@color/maith_on_accent</item>
+        <item name="colorSecondary">@color/maith_accent</item>
+        <item name="colorSecondaryVariant">@color/maith_accent</item>
+        <item name="colorOnSecondary">@color/maith_on_accent</item>
         <item name="materialButtonStyle">@style/Widget.MaithAssistant.Button</item>
         <item name="buttonStyle">@style/Widget.MaithAssistant.Button</item>
     </style>
 
-    <!-- Plain button: no default tint, we set background via drawable -->
     <style name="Widget.MaithAssistant.Button" parent="Widget.AppCompat.Button">
         <item name="android:backgroundTint">@null</item>
         <item name="backgroundTint">@null</item>
         <item name="textAllCaps">false</item>
+        <item name="android:fontFamily">@font/inter</item>
     </style>
 </resources>

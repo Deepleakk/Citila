@@ -77,4 +77,5 @@
     <!-- Setup step 5: Call Words -->
     <string name="step5_title">Set Your Call Words</string>
     <string name="step5_sub">Say these anytime to trigger an action</string>
+    <string name="settings_saved">Saved ✓</string>
 </resources>
